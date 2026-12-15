@@ -1,0 +1,1101 @@
+// Pure GTK4 target port manifest + `module std` portable adapters.
+// Contains ONLY native GTK4 (`Gtk.*`) widgets — Libadwaita (`Adw.*`) lives in `adwaita.pack.yuai`.
+
+port gtk4 {
+  form: desktop;
+  capabilities: [hover, pointer, rich_layout, native_tooltips, keybindings, csd, gtk_css];
+  protocols: [a11y, tooltip, focus, shortcuts];
+
+  // GtkWidget universal properties
+  global property name: String = "";
+  global property cssClasses: List(String) = [];
+  global property visible: Bool = true;
+  global property sensitive: Bool = true;
+  global property canFocus: Bool = true;
+  global property focusable: Bool = false;
+  global property hexpand: Bool = false;
+  global property vexpand: Bool = false;
+  global property halign: String = "fill";
+  global property valign: String = "fill";
+  global property widthRequest: Int = -1;
+  global property heightRequest: Int = -1;
+  global property marginTop: Int = 0;
+  global property marginBottom: Int = 0;
+  global property marginStart: Int = 0;
+  global property marginEnd: Int = 0;
+  global property tooltipText: String = "";
+  global property opacity: Float = 1.0;
+  global property cursor: String = "default";
+
+  // GtkWidget event-controller universal events
+  global event click();
+  global event double-click();
+  global event right-click();
+  global event focus();
+  global event blur();
+  global event key(key: String);
+  global event keydown(key: String);
+  global event hover(entered: Bool);
+  global event scroll(dx: Float, dy: Float);
+  global event map();
+  global event unmap();
+
+  // GTK4 CSS value types
+  style_type Length = dimension(px, pt, em, rem, %);
+  style_type Duration = dimension(ms, s);
+  style_type BorderStyle = none | hidden | solid | dashed | dotted | double | groove | ridge | inset | outset;
+  style_type OutlineStyle = none | solid | dashed | dotted | double | groove | ridge | inset | outset;
+  style_type FontWeight = normal | bold | bolder | lighter | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
+  style_type FontStyle = normal | oblique | italic;
+  style_type FontStretch = ultra-condensed | extra-condensed | condensed | semi-condensed | normal | semi-expanded | expanded | extra-expanded | ultra-expanded;
+  style_type TextTransform = none | lowercase | uppercase | capitalize;
+  style_type BgRepeat = repeat | no-repeat | repeat-x | repeat-y | round | space;
+  style_type BgBox = border-box | padding-box | content-box;
+  style_type Direction = normal | reverse | alternate | alternate-reverse;
+  style_type PlayState = running | paused;
+  style_type FillMode = none | forwards | backwards | both;
+
+  // Native GTK4 CssProvider style groups (aligned with `write_gtk_rule` in `src/lib.rs`)
+  style_group box_model {
+    padding: Length;
+    padding-top: Length;
+    padding-right: Length;
+    padding-bottom: Length;
+    padding-left: Length;
+    margin: Length;
+    margin-top: Length;
+    margin-right: Length;
+    margin-bottom: Length;
+    margin-left: Length;
+    border: any;
+    border-width: Length;
+    border-style: BorderStyle;
+    border-color: color;
+    border-top: any;
+    border-right: any;
+    border-bottom: any;
+    border-left: any;
+    border-top-width: Length;
+    border-right-width: Length;
+    border-bottom-width: Length;
+    border-left-width: Length;
+    border-top-style: BorderStyle;
+    border-right-style: BorderStyle;
+    border-bottom-style: BorderStyle;
+    border-left-style: BorderStyle;
+    border-top-color: color;
+    border-right-color: color;
+    border-bottom-color: color;
+    border-left-color: color;
+    border-radius: Length;
+    corner-radius: Length;
+    border-top-left-radius: Length;
+    border-top-right-radius: Length;
+    border-bottom-right-radius: Length;
+    border-bottom-left-radius: Length;
+    border-image: any;
+    border-image-source: any;
+    border-image-repeat: any;
+    border-image-slice: any;
+    border-image-width: any;
+    outline: any;
+    outline-color: color;
+    outline-width: Length;
+    outline-style: OutlineStyle;
+    outline-offset: Length;
+    min-width: Length;
+    min-height: Length;
+  }
+
+  style_group layout {
+    border-spacing: Length;
+    gap: Length;
+  }
+
+  style_group surface {
+    background: any;
+    background-color: color;
+    background-image: any;
+    background-size: any;
+    background-position: any;
+    background-repeat: BgRepeat;
+    background-clip: BgBox;
+    background-origin: BgBox;
+    opacity: number(0..1);
+    box-shadow: any;
+    filter: any;
+    transform: any;
+    transform-origin: any;
+  }
+
+  style_group typography {
+    color: color;
+    caret-color: color;
+    font: any;
+    font-family: string;
+    font-size: Length;
+    font-weight: FontWeight;
+    font-style: FontStyle;
+    font-variant: any;
+    font-stretch: FontStretch;
+    font-kerning: auto | normal | none;
+    font-feature-settings: any;
+    font-variation-settings: any;
+    font-variant-ligatures: any;
+    font-variant-position: normal | sub | super;
+    font-variant-caps: normal | small-caps | all-small-caps | petite-caps | all-petite-caps | unicase | titling-caps;
+    font-variant-numeric: any;
+    font-variant-alternates: any;
+    font-variant-east-asian: any;
+    letter-spacing: Length;
+    line-height: any;
+    text-decoration: any;
+    text-decoration-line: none | underline | overline | line-through;
+    text-decoration-color: color;
+    text-decoration-style: solid | double | dotted | dashed | wavy;
+    text-shadow: any;
+    text-transform: TextTransform;
+  }
+
+  style_group motion {
+    transition: any;
+    transition-property: any;
+    transition-duration: Duration;
+    transition-timing-function: any;
+    transition-delay: Duration;
+    animation: any;
+    animation-name: any;
+    animation-duration: Duration;
+    animation-timing-function: any;
+    animation-iteration-count: any;
+    animation-direction: Direction;
+    animation-play-state: PlayState;
+    animation-delay: Duration;
+    animation-fill-mode: FillMode;
+  }
+
+  // =========================================================================
+  // Layout & Container Widgets (Pure GTK4)
+  // =========================================================================
+
+  provides component Box {
+    doc: "GTK4 linear box container arranging children horizontally or vertically (GtkBox).";
+    styles: [box_model, layout, surface, typography, motion];
+    property orientation: String = "vertical";
+    property spacing: Int = 0;
+    property homogeneous: Bool = false;
+    property baselinePosition: String = "center";
+    property baselineChild: Int = -1;
+    slot default;
+  }
+
+  provides component CenterBox {
+    doc: "GTK4 three-slot layout container with start, centered, and end children (GtkCenterBox).";
+    styles: [box_model, layout, surface, typography, motion];
+    property orientation: String = "horizontal";
+    property shrinkCenterLast: Bool = true;
+    property baselinePosition: String = "center";
+    slot start;
+    slot center;
+    slot end;
+  }
+
+  provides component Grid {
+    doc: "GTK4 two-dimensional grid container placing children in rows and columns (GtkGrid).";
+    styles: [box_model, layout, surface, typography, motion];
+    property rowSpacing: Int = 0;
+    property columnSpacing: Int = 0;
+    property rowHomogeneous: Bool = false;
+    property columnHomogeneous: Bool = false;
+    property baselineRow: Int = 0;
+    slot default;
+  }
+
+  provides component Paned {
+    doc: "GTK4 two-pane resizable split container with a draggable handle (GtkPaned).";
+    styles: [box_model, layout, surface, typography, motion];
+    property orientation: String = "horizontal";
+    property position: Int = 240;
+    property wideHandle: Bool = false;
+    property resizeStartChild: Bool = true;
+    property resizeEndChild: Bool = true;
+    property shrinkStartChild: Bool = true;
+    property shrinkEndChild: Bool = true;
+    event positionChange(position: Int);
+    slot start;
+    slot end;
+  }
+
+  provides component FlowBox {
+    doc: "GTK4 reflowing container that wraps children across lines based on available space (GtkFlowBox).";
+    styles: [box_model, layout, surface, typography, motion];
+    property orientation: String = "horizontal";
+    property homogeneous: Bool = false;
+    property minChildrenPerLine: Int = 0;
+    property maxChildrenPerLine: Int = 7;
+    property columnSpacing: Int = 0;
+    property rowSpacing: Int = 0;
+    property selectionMode: String = "single";
+    property activateOnSingleClick: Bool = true;
+    event childActivate(index: Int);
+    event selectionChange(indices: List(Int));
+    slot default;
+  }
+
+  provides component Fixed {
+    doc: "GTK4 container positioning children at explicit pixel coordinates or 2D transforms (GtkFixed).";
+    styles: [box_model, surface, motion];
+    slot default;
+  }
+
+  provides component Overlay {
+    doc: "GTK4 container layering floating overlay widgets above a primary child (GtkOverlay).";
+    styles: [box_model, surface, typography, motion];
+    property clipOverlay: Bool = false;
+    slot default;
+    slot overlay;
+  }
+
+  provides component ScrolledWindow {
+    doc: "GTK4 scrollable viewport container with kinetic and overlay scrollbars (GtkScrolledWindow).";
+    styles: [box_model, surface, motion];
+    property hscrollbarPolicy: String = "automatic";
+    property vscrollbarPolicy: String = "automatic";
+    property hasFrame: Bool = false;
+    property overlayScrolling: Bool = true;
+    property kineticScrolling: Bool = true;
+    property propagateNaturalWidth: Bool = false;
+    property propagateNaturalHeight: Bool = false;
+    property minContentWidth: Int = -1;
+    property minContentHeight: Int = -1;
+    property maxContentWidth: Int = -1;
+    property maxContentHeight: Int = -1;
+    property windowPlacement: String = "top-left";
+    event edgeReached(pos: String);
+    event edgeOvershot(pos: String);
+    slot default;
+  }
+
+  provides component Viewport {
+    doc: "GTK4 adapter making non-scrollable child widgets scrollable inside a ScrolledWindow (GtkViewport).";
+    styles: [box_model, surface, motion];
+    property scrollToFocus: Bool = true;
+    slot default;
+  }
+
+  provides component Frame {
+    doc: "GTK4 bordered container with an optional frame title label (GtkFrame).";
+    styles: [box_model, surface, typography, motion];
+    property label: String = "";
+    property labelXalign: Float = 0.0;
+    slot default;
+    slot label;
+  }
+
+  provides component AspectFrame {
+    doc: "GTK4 container constraining its child to a fixed aspect ratio (GtkAspectFrame).";
+    styles: [box_model, surface, motion];
+    property ratio: Float = 1.0;
+    property xalign: Float = 0.5;
+    property yalign: Float = 0.5;
+    property obeyChild: Bool = false;
+    slot default;
+  }
+
+  provides component Expander {
+    doc: "GTK4 collapsible disclosure container with a clickable header label (GtkExpander).";
+    styles: [box_model, surface, typography, motion];
+    property label: String = "";
+    property expanded: Bool = false;
+    property resizeToplevel: Bool = false;
+    property useUnderline: Bool = false;
+    property useMarkup: Bool = false;
+    event expandChange(expanded: Bool);
+    slot default;
+    slot label;
+  }
+
+  provides component Notebook {
+    doc: "GTK4 classic tabbed container with configurable tab strip placement (GtkNotebook).";
+    styles: [box_model, layout, surface, typography, motion];
+    property currentPage: Int = 0;
+    property tabPos: String = "top";
+    property showTabs: Bool = true;
+    property showBorder: Bool = true;
+    property scrollable: Bool = false;
+    property enablePopup: Bool = false;
+    event switchPage(index: Int);
+    event reorder(fromIndex: Int, toIndex: Int);
+    slot default;
+    slot actionStart;
+    slot actionEnd;
+  }
+
+  provides component Stack {
+    doc: "GTK4 container showing one named child page at a time with optional transitions (GtkStack).";
+    styles: [box_model, surface, typography, motion];
+    property visibleChildName: String = "";
+    property transitionType: String = "none";
+    property transitionDuration: Int = 200;
+    property hhomogeneous: Bool = true;
+    property vhomogeneous: Bool = true;
+    property interpolateSize: Bool = false;
+    event visibleChildChange(name: String);
+    slot default;
+  }
+
+  provides component StackSwitcher {
+    doc: "GTK4 horizontal row of toggle buttons switching pages of a linked Stack (GtkStackSwitcher).";
+    styles: [box_model, layout, surface, typography, motion];
+    property stack: String = "";
+    property activeName: String = "";
+    event select(name: String);
+    slot none;
+  }
+
+  provides component StackSidebar {
+    doc: "GTK4 vertical sidebar list switching pages of a linked Stack (GtkStackSidebar).";
+    styles: [box_model, surface, typography, motion];
+    property stack: String = "";
+    property activeName: String = "";
+    event select(name: String);
+    slot none;
+  }
+
+  provides component Revealer {
+    doc: "GTK4 animated container that smoothly reveals or hides its child (GtkRevealer).";
+    styles: [box_model, surface, motion];
+    property revealChild: Bool = false;
+    property transitionType: String = "slide-down";
+    property transitionDuration: Int = 250;
+    event revealComplete(revealed: Bool);
+    slot default;
+  }
+
+  // =========================================================================
+  // Display, Media & Indicator Widgets (Pure GTK4)
+  // =========================================================================
+
+  provides component Label {
+    doc: "GTK4 text display widget supporting Pango markup, wrapping, and selection (GtkLabel).";
+    styles: [box_model, surface, typography, motion];
+    property label: String = "";
+    property useMarkup: Bool = false;
+    property useUnderline: Bool = false;
+    property wrap: Bool = false;
+    property wrapMode: String = "word";
+    property selectable: Bool = false;
+    property ellipsize: String = "none";
+    property justify: String = "left";
+    property xalign: Float = 0.5;
+    property yalign: Float = 0.5;
+    property lines: Int = -1;
+    property singleLineMode: Bool = false;
+    property maxWidthChars: Int = -1;
+    property widthChars: Int = -1;
+    event activateLink(uri: String);
+    slot default;
+  }
+
+  provides component EditableLabel {
+    doc: "GTK4 label that transitions into an inline text entry when clicked (GtkEditableLabel).";
+    styles: [box_model, surface, typography, motion];
+    property text: String = "";
+    property editing: Bool = false;
+    event change(text: String);
+    event editingChange(editing: Bool);
+    slot none;
+  }
+
+  provides component Inscription {
+    doc: "GTK4 fixed-allocation text widget optimized for recycled list and grid cells (GtkInscription).";
+    styles: [box_model, surface, typography, motion];
+    property text: String = "";
+    property markup: String = "";
+    property textOverflow: String = "clip";
+    property wrapMode: String = "word-char";
+    property minChars: Int = 3;
+    property natChars: Int = -1;
+    property minLines: Int = 1;
+    property natLines: Int = -1;
+    property xalign: Float = 0.0;
+    property yalign: Float = 0.5;
+    slot none;
+  }
+
+  provides component Image {
+    doc: "GTK4 themed icon or fixed-size image display widget (GtkImage).";
+    styles: [box_model, surface, motion];
+    style color: color;
+    property iconName: String = "";
+    property src: String = "";
+    property pixelSize: Int = -1;
+    property iconSize: String = "inherit";
+    property useFallback: Bool = false;
+    slot none;
+  }
+
+  provides component Picture {
+    doc: "GTK4 scalable image display widget with aspect-ratio fitting modes (GtkPicture).";
+    styles: [box_model, surface, motion];
+    property src: String;
+    property alternativeText: String = "";
+    property contentFit: String = "contain";
+    property canShrink: Bool = true;
+    slot none;
+  }
+
+  provides component Video {
+    doc: "GTK4 media playback widget with built-in transport controls (GtkVideo).";
+    styles: [box_model, surface, motion];
+    property src: String;
+    property autoplay: Bool = false;
+    property loop: Bool = false;
+    property graphicsOffload: String = "enabled";
+    property muted: Bool = false;
+    property volume: Float = 1.0;
+    event playStateChange(playing: Bool);
+    event ended();
+    slot none;
+  }
+
+  provides component Spinner {
+    doc: "GTK4 animated loading spinner indicator (GtkSpinner).";
+    styles: [box_model, surface, motion];
+    style color: color;
+    property spinning: Bool = true;
+    slot none;
+  }
+
+  provides component ProgressBar {
+    doc: "GTK4 determinate or pulsing indeterminate progress indicator bar (GtkProgressBar).";
+    styles: [box_model, surface, typography, motion];
+    property fraction: Float = 0.0;
+    property pulse: Bool = false;
+    property pulseStep: Float = 0.1;
+    property text: String = "";
+    property showText: Bool = false;
+    property inverted: Bool = false;
+    property ellipsize: String = "none";
+    slot none;
+  }
+
+  provides component LevelBar {
+    doc: "GTK4 continuous or discrete level meter for strength, battery, or quota indicators (GtkLevelBar).";
+    styles: [box_model, surface, motion];
+    property value: Float = 0.0;
+    property minValue: Float = 0.0;
+    property maxValue: Float = 1.0;
+    property mode: String = "continuous";
+    property inverted: Bool = false;
+    property orientation: String = "horizontal";
+    event offsetChanged(name: String);
+    slot none;
+  }
+
+  provides component Separator {
+    doc: "GTK4 horizontal or vertical visual divider line (GtkSeparator).";
+    styles: [box_model, surface, motion];
+    property orientation: String = "horizontal";
+    slot none;
+  }
+
+  // =========================================================================
+  // Buttons, Controls, Inputs & Pickers (Pure GTK4)
+  // =========================================================================
+
+  provides component Button {
+    doc: "GTK4 push button triggering an action when clicked or activated (GtkButton).";
+    styles: [box_model, surface, typography, motion];
+    property label: String = "";
+    property iconName: String = "";
+    property hasFrame: Bool = true;
+    property useUnderline: Bool = false;
+    property canShrink: Bool = false;
+    property actionName: String = "";
+    event click();
+    event activate();
+    slot default;
+  }
+
+  provides component ToggleButton {
+    doc: "GTK4 push button maintaining an active/inactive toggle state (GtkToggleButton).";
+    styles: [box_model, surface, typography, motion];
+    property label: String = "";
+    property iconName: String = "";
+    property active: Bool = false;
+    property group: String = "";
+    property hasFrame: Bool = true;
+    property useUnderline: Bool = false;
+    event toggle(active: Bool);
+    slot default;
+  }
+
+  provides component LinkButton {
+    doc: "GTK4 button styled as a hyperlink with visited-state tracking (GtkLinkButton).";
+    styles: [box_model, surface, typography, motion];
+    property uri: String;
+    property label: String = "";
+    property visited: Bool = false;
+    event activateLink(uri: String);
+    slot none;
+  }
+
+  provides component MenuButton {
+    doc: "GTK4 button that toggles an attached Popover or PopoverMenu (GtkMenuButton).";
+    styles: [box_model, surface, typography, motion];
+    property label: String = "";
+    property iconName: String = "";
+    property direction: String = "down";
+    property primary: Bool = false;
+    property alwaysShowArrow: Bool = false;
+    property hasFrame: Bool = true;
+    property active: Bool = false;
+    property canShrink: Bool = false;
+    event activate();
+    slot popover;
+    slot child;
+  }
+
+  provides component Switch {
+    doc: "GTK4 binary on/off toggle switch control (GtkSwitch).";
+    styles: [box_model, surface, motion];
+    property active: Bool = false;
+    property state: Bool = false;
+    event stateSet(active: Bool);
+    event change(active: Bool);
+    slot none;
+  }
+
+  provides component CheckButton {
+    doc: "GTK4 checkbox or grouped radio button control (GtkCheckButton).";
+    styles: [box_model, surface, typography, motion];
+    property label: String = "";
+    property active: Bool = false;
+    property inconsistent: Bool = false;
+    property group: String = "";
+    property useUnderline: Bool = false;
+    event toggled(active: Bool);
+    event change(active: Bool);
+    slot default;
+  }
+
+  provides component Scale {
+    doc: "GTK4 slider control for selecting a numeric value within a bounded range (GtkScale).";
+    styles: [box_model, surface, typography, motion];
+    property value: Float = 0.0;
+    property min: Float = 0.0;
+    property max: Float = 100.0;
+    property step: Float = 1.0;
+    property orientation: String = "horizontal";
+    property drawValue: Bool = false;
+    property valuePos: String = "top";
+    property digits: Int = 0;
+    property hasOrigin: Bool = true;
+    property inverted: Bool = false;
+    event change(value: Float);
+    slot none;
+  }
+
+  provides component SpinButton {
+    doc: "GTK4 numeric entry with increment and decrement buttons (GtkSpinButton).";
+    styles: [box_model, surface, typography, motion];
+    property value: Float = 0.0;
+    property min: Float = 0.0;
+    property max: Float = 100.0;
+    property step: Float = 1.0;
+    property pageStep: Float = 10.0;
+    property climbRate: Float = 0.0;
+    property digits: Int = 0;
+    property numeric: Bool = true;
+    property wrap: Bool = false;
+    property snapToTicks: Bool = false;
+    property orientation: String = "horizontal";
+    event change(value: Float);
+    event valueChanged(value: Float);
+    slot none;
+  }
+
+  provides component Entry {
+    doc: "GTK4 single-line text input field with optional icons and progress bar (GtkEntry).";
+    styles: [box_model, surface, typography, motion];
+    property text: String = "";
+    property placeholderText: String = "";
+    property editable: Bool = true;
+    property visibility: Bool = true;
+    property maxLength: Int = 0;
+    property hasFrame: Bool = true;
+    property activatesDefault: Bool = false;
+    property inputPurpose: String = "free-form";
+    property primaryIconName: String = "";
+    property secondaryIconName: String = "";
+    property progressFraction: Float = 0.0;
+    property xalign: Float = 0.0;
+    event input(text: String);
+    event change(text: String);
+    event activate(text: String);
+    event iconPress(position: String);
+    slot none;
+  }
+
+  provides component PasswordEntry {
+    doc: "GTK4 masked password input entry with optional visibility peek icon (GtkPasswordEntry).";
+    styles: [box_model, surface, typography, motion];
+    property text: String = "";
+    property placeholderText: String = "";
+    property showPeekIcon: Bool = true;
+    property activatesDefault: Bool = false;
+    event input(text: String);
+    event change(text: String);
+    event activate(text: String);
+    slot none;
+  }
+
+  provides component SearchEntry {
+    doc: "GTK4 debounced search input entry with leading search icon and clear button (GtkSearchEntry).";
+    styles: [box_model, surface, typography, motion];
+    property text: String = "";
+    property placeholderText: String = "Search...";
+    property searchDelay: Int = 150;
+    event searchChanged(query: String);
+    event activate(query: String);
+    event stopSearch();
+    event nextMatch();
+    event previousMatch();
+    slot none;
+  }
+
+  provides component SearchBar {
+    doc: "GTK4 slide-down search bar that reveals a search entry on toggle or key capture (GtkSearchBar).";
+    styles: [box_model, surface, motion];
+    property searchModeEnabled: Bool = false;
+    property showCloseButton: Bool = false;
+    event searchModeChange(enabled: Bool);
+    slot default;
+  }
+
+  provides component TextView {
+    doc: "GTK4 multi-line text editor and rich text display surface (GtkTextView).";
+    styles: [box_model, surface, typography, motion];
+    property text: String = "";
+    property editable: Bool = true;
+    property cursorVisible: Bool = true;
+    property wrapMode: String = "word-char";
+    property monospace: Bool = false;
+    property acceptsTab: Bool = true;
+    property justification: String = "left";
+    property leftMargin: Int = 0;
+    property rightMargin: Int = 0;
+    property topMargin: Int = 0;
+    property bottomMargin: Int = 0;
+    property pixelsAboveLines: Int = 0;
+    property pixelsBelowLines: Int = 0;
+    property indent: Int = 0;
+    event change(text: String);
+    slot none;
+  }
+
+  provides component DropDown {
+    doc: "GTK4 searchable dropdown selector backed by a list model (GtkDropDown).";
+    styles: [box_model, surface, typography, motion];
+    property items: List(String) = [];
+    property selected: Int = 0;
+    property enableSearch: Bool = false;
+    property showArrow: Bool = true;
+    property searchMatchMode: String = "prefix";
+    event select(index: Int, item: String);
+    slot none;
+  }
+
+  provides component Calendar {
+    doc: "GTK4 monthly calendar date picker widget (GtkCalendar).";
+    styles: [box_model, surface, typography, motion];
+    property year: Int = 2026;
+    property month: Int = 1;
+    property day: Int = 1;
+    property showHeading: Bool = true;
+    property showDayNames: Bool = true;
+    property showWeekNumbers: Bool = false;
+    event daySelected(year: Int, month: Int, day: Int);
+    event monthChange(year: Int, month: Int);
+    slot none;
+  }
+
+  provides component ColorDialogButton {
+    doc: "GTK4 swatch button that opens the native GtkColorDialog picker (GtkColorDialogButton).";
+    styles: [box_model, surface, motion];
+    property rgba: String = "#3584e4";
+    property title: String = "Pick a Color";
+    property withAlpha: Bool = true;
+    property modal: Bool = true;
+    event change(rgba: String);
+    slot none;
+  }
+
+  provides component FontDialogButton {
+    doc: "GTK4 button displaying the chosen font that opens GtkFontDialog (GtkFontDialogButton).";
+    styles: [box_model, surface, typography, motion];
+    property fontDesc: String = "Cantarell 11";
+    property title: String = "Pick a Font";
+    property level: String = "font";
+    property useFont: Bool = false;
+    property useSize: Bool = false;
+    property modal: Bool = true;
+    event change(fontDesc: String);
+    slot none;
+  }
+
+  // =========================================================================
+  // List, Table & Grid Views (Pure GTK4)
+  // =========================================================================
+
+  provides component ListView {
+    doc: "GTK4 virtualized scrollable list view with recycled row widgets (GtkListView).";
+    styles: [box_model, layout, surface, typography, motion];
+    property items: List(Any) = [];
+    property orientation: String = "vertical";
+    property selectionMode: String = "single";
+    property showSeparators: Bool = false;
+    property singleClickActivate: Bool = false;
+    property enableRubberband: Bool = false;
+    event activate(index: Int);
+    event selectionChange(indices: List(Int));
+    slot default;
+    slot header;
+  }
+
+  provides component ColumnView {
+    doc: "GTK4 virtualized multi-column data table with sortable and reorderable columns (GtkColumnView).";
+    styles: [box_model, layout, surface, typography, motion];
+    property columns: List(Any) = [];
+    property rows: List(Any) = [];
+    property selectionMode: String = "single";
+    property showRowSeparators: Bool = false;
+    property showColumnSeparators: Bool = false;
+    property reorderable: Bool = true;
+    property singleClickActivate: Bool = false;
+    property enableRubberband: Bool = false;
+    property sortColumn: String = "";
+    property sortOrder: String = "ascending";
+    event activate(rowIndex: Int);
+    event selectionChange(indices: List(Int));
+    event sortChange(column: String, order: String);
+    slot default;
+    slot header;
+  }
+
+  provides component GridView {
+    doc: "GTK4 virtualized scrollable grid view for large collections of tiles or thumbnails (GtkGridView).";
+    styles: [box_model, layout, surface, typography, motion];
+    property items: List(Any) = [];
+    property minColumns: Int = 1;
+    property maxColumns: Int = 7;
+    property orientation: String = "vertical";
+    property selectionMode: String = "single";
+    property singleClickActivate: Bool = false;
+    property enableRubberband: Bool = false;
+    event activate(index: Int);
+    event selectionChange(indices: List(Int));
+    slot default;
+  }
+
+  provides component ListBox {
+    doc: "GTK4 vertical list container holding dynamic widget rows with selection and filtering (GtkListBox).";
+    styles: [box_model, layout, surface, typography, motion];
+    property selectionMode: String = "single";
+    property activateOnSingleClick: Bool = true;
+    property showSeparators: Bool = false;
+    event rowSelected(index: Int);
+    event rowActivated(index: Int);
+    event selectedRowsChanged(indices: List(Int));
+    slot default;
+    slot placeholder;
+  }
+
+  // =========================================================================
+  // Bars, Popovers, Menus & Notifications (Pure GTK4)
+  // =========================================================================
+
+  provides component HeaderBar {
+    doc: "GTK4 client-side decorated title bar with start, title, and end widget slots (GtkHeaderBar).";
+    styles: [box_model, layout, surface, typography, motion];
+    property showTitleButtons: Bool = true;
+    property decorationLayout: String = "";
+    property useNativeControls: Bool = false;
+    slot start;
+    slot title;
+    slot end;
+  }
+
+  provides component ActionBar {
+    doc: "GTK4 bottom contextual action bar with start, center, and end slots (GtkActionBar).";
+    styles: [box_model, layout, surface, typography, motion];
+    property revealed: Bool = true;
+    slot start;
+    slot center;
+    slot end;
+  }
+
+  provides component Popover {
+    doc: "GTK4 floating contextual popover anchored to its parent widget (GtkPopover).";
+    styles: [box_model, surface, typography, motion];
+    property open: Bool = false;
+    property position: String = "bottom";
+    property autohide: Bool = true;
+    property hasArrow: Bool = true;
+    property cascadePopdown: Bool = true;
+    property mnemonicsVisible: Bool = false;
+    event closed();
+    event close();
+    slot default;
+  }
+
+  provides component PopoverMenu {
+    doc: "GTK4 popover menu rendering structured menu items, sections, and submenus (GtkPopoverMenu).";
+    styles: [box_model, surface, typography, motion];
+    property open: Bool = false;
+    property position: String = "bottom";
+    property items: List(Any) = [];
+    property hasArrow: Bool = true;
+    property autohide: Bool = true;
+    event activate(action: String);
+    event closed();
+    event close();
+    slot default;
+  }
+
+  provides component PopoverMenuBar {
+    doc: "GTK4 horizontal menu bar that opens attached PopoverMenu dropdowns (GtkPopoverMenuBar).";
+    styles: [box_model, layout, surface, typography, motion];
+    property items: List(Any) = [];
+    event activate(action: String);
+    slot default;
+  }
+
+  provides component InfoBar {
+    doc: "GTK4 inline contextual message bar with severity styling and close/response actions (GtkInfoBar).";
+    styles: [box_model, layout, surface, typography, motion];
+    property messageType: String = "info";
+    property revealed: Bool = true;
+    property showCloseButton: Bool = false;
+    event response(responseId: Int);
+    event close();
+    slot default;
+    slot action;
+  }
+
+  // =========================================================================
+  // Custom Drawing & GPU Surfaces (Pure GTK4)
+  // =========================================================================
+
+  provides component DrawingArea {
+    doc: "GTK4 custom 2D Cairo drawing canvas surface backed by a host Handle (GtkDrawingArea).";
+    styles: [box_model, surface, motion];
+    property surface: Handle;
+    property contentWidth: Int = 0;
+    property contentHeight: Int = 0;
+    event resize(width: Int, height: Int);
+    event pointerMove(x: Float, y: Float);
+    event press(x: Float, y: Float, button: Int);
+    event release(x: Float, y: Float, button: Int);
+    slot none;
+  }
+
+  provides component GLArea {
+    doc: "GTK4 hardware-accelerated OpenGL / OpenGL ES rendering surface backed by a host Handle (GtkGLArea).";
+    styles: [box_model, surface, motion];
+    property surface: Handle;
+    property autoRender: Bool = true;
+    property hasDepthBuffer: Bool = false;
+    property hasStencilBuffer: Bool = false;
+    property allowedApis: String = "gl";
+    event resize(width: Int, height: Int);
+    event render();
+    slot none;
+  }
+
+  // =========================================================================
+  // Windows & Dialogs (Pure GTK4)
+  // =========================================================================
+
+  provides component Window {
+    doc: "GTK4 top-level application window hosting a titlebar and primary content (GtkWindow).";
+    styles: [box_model, surface, typography, motion];
+    property title: String = "";
+    property defaultWidth: Int = 800;
+    property defaultHeight: Int = 600;
+    property resizable: Bool = true;
+    property modal: Bool = false;
+    property decorated: Bool = true;
+    property deletable: Bool = true;
+    property fullscreened: Bool = false;
+    property maximized: Bool = false;
+    property hideOnClose: Bool = false;
+    property iconName: String = "";
+    event closeRequest();
+    event close();
+    slot default;
+    slot titlebar;
+  }
+
+  provides component Dialog {
+    doc: "GTK4 top-level dialog window with content area and response action area (GtkDialog).";
+    styles: [box_model, surface, typography, motion];
+    property open: Bool = false;
+    property title: String = "";
+    property modal: Bool = true;
+    property defaultWidth: Int = 480;
+    property defaultHeight: Int = 320;
+    property resizable: Bool = true;
+    property useHeaderBar: Bool = true;
+    event response(responseId: Int);
+    event close();
+    slot default;
+    slot action;
+  }
+
+  provides component AlertDialog {
+    doc: "GTK4 modal alert dialog presenting a message, detail text, and response buttons (GtkAlertDialog).";
+    styles: [box_model, surface, typography, motion];
+    property open: Bool = false;
+    property message: String;
+    property detail: String = "";
+    property buttons: List(String) = [];
+    property defaultButton: Int = -1;
+    property cancelButton: Int = -1;
+    property modal: Bool = true;
+    event choose(buttonIndex: Int);
+    event close();
+    slot none;
+  }
+
+  provides component FileDialog {
+    doc: "GTK4 native file and folder chooser dialog via XDG Desktop Portal (GtkFileDialog).";
+    styles: [box_model, surface, typography, motion];
+    property open: Bool = false;
+    property mode: String = "open";
+    property title: String = "Select File";
+    property acceptLabel: String = "";
+    property initialName: String = "";
+    property initialFolder: String = "";
+    property filters: List(String) = [];
+    property modal: Bool = true;
+    event select(paths: List(String));
+    event cancel();
+    slot none;
+  }
+
+  provides events { input, change, submit }
+}
+
+// ===========================================================================
+// Standard Portable UI Library Adapters (`module std`) -> Pure GTK4 Widgets
+// ===========================================================================
+
+module std {
+  component Box {
+    property spacing: Int = 0;
+
+    fun render {
+      <gtk4::Box orientation="vertical" spacing={spacing}>
+        <slot />
+      </gtk4::Box>
+    }
+  }
+
+  component Column {
+    property spacing: Int = 0;
+    property homogeneous: Bool = false;
+
+    fun render {
+      <gtk4::Box orientation="vertical" spacing={spacing} homogeneous={homogeneous}>
+        <slot />
+      </gtk4::Box>
+    }
+  }
+
+  component Row {
+    property spacing: Int = 0;
+    property homogeneous: Bool = false;
+
+    fun render {
+      <gtk4::Box orientation="horizontal" spacing={spacing} homogeneous={homogeneous}>
+        <slot />
+      </gtk4::Box>
+    }
+  }
+
+  component Text {
+    property text: String = "";
+    property wrap: Bool = true;
+    property selectable: Bool = false;
+
+    fun render {
+      <gtk4::Label label={text} wrap={wrap} selectable={selectable} xalign={0.0}>
+        <slot />
+      </gtk4::Label>
+    }
+  }
+
+  component Heading {
+    property text: String = "";
+    property level: Int = 1;
+
+    style heading {
+      font-weight: bold;
+    }
+
+    fun render {
+      <gtk4::Label::heading label={text} wrap={true} xalign={0.0}>
+        <slot />
+      </gtk4::Label>
+    }
+  }
+
+  component Button {
+    property label: String = "";
+    property iconName: String = "";
+    property disabled: Bool = false;
+    event click();
+
+    fun render {
+      <gtk4::Button label={label} iconName={iconName} sensitive={!disabled} onClick={emit click()}>
+        <slot />
+      </gtk4::Button>
+    }
+  }
+
+  component Image {
+    property src: String;
+    property alt: String = "";
+    property fit: String = "contain";
+
+    fun render {
+      <gtk4::Picture src={src} alternativeText={alt} contentFit={fit} />
+    }
+  }
+
+  component ScrollView {
+    property hscrollbarPolicy: String = "automatic";
+    property vscrollbarPolicy: String = "automatic";
+
+    fun render {
+      <gtk4::ScrolledWindow hscrollbarPolicy={hscrollbarPolicy} vscrollbarPolicy={vscrollbarPolicy}>
+        <slot />
+      </gtk4::ScrolledWindow>
+    }
+  }
+
+  component Dialog {
+    property open: Bool = false;
+    property title: String = "";
+    property modal: Bool = true;
+    event close();
+
+    fun render {
+      <gtk4::Dialog open={open} title={title} modal={modal} onClose={emit close()}>
+        <slot />
+      </gtk4::Dialog>
+    }
+  }
+}

@@ -1,0 +1,628 @@
+// Libadwaita (`Adw.*`) add-on pack for the `gtk4` target port.
+// Contains ONLY native Libadwaita widgets and styles — base GTK4 widgets live in `gtk4.port.yuai`.
+
+pack adwaita for gtk4 {
+  capabilities: [adwaita, adaptive_chrome, spring_animations];
+
+  // Libadwaita-specific semantic styling properties extending GTK4's CSS style groups
+  style_group adwaita_chrome {
+    background-color: color;
+    color: color;
+    border-radius: dimension(px, pt, em, rem, %);
+    box-shadow: any;
+  }
+
+  // =========================================================================
+  // Windows, Toolbars & Adaptive Navigation (Libadwaita)
+  // =========================================================================
+
+  provides component ApplicationWindow {
+    doc: "Libadwaita frameless client-side decorated application window designed for ToolbarView and adaptive layouts (AdwApplicationWindow).";
+    styles: [box_model, surface, typography, motion, adwaita_chrome];
+    property title: String = "";
+    property defaultWidth: Int = 960;
+    property defaultHeight: Int = 640;
+    property resizable: Bool = true;
+    property maximized: Bool = false;
+    property fullscreened: Bool = false;
+    property currentBreakpoint: String = "";
+    event closeRequest();
+    event close();
+    slot default;
+  }
+
+  provides component ToolbarView {
+    doc: "Libadwaita layout container pairing main content with top and bottom toolbars (AdwToolbarView).";
+    styles: [box_model, layout, surface, typography, motion, adwaita_chrome];
+    property topBarStyle: String = "flat";
+    property bottomBarStyle: String = "flat";
+    property revealTopBars: Bool = true;
+    property revealBottomBars: Bool = true;
+    property extendContentToTopEdge: Bool = false;
+    property extendContentToBottomEdge: Bool = false;
+    slot default;
+    slot top;
+    slot bottom;
+  }
+
+  provides component HeaderBar {
+    doc: "Libadwaita adaptive client-side decorated title bar with centering policy and back-button integration (AdwHeaderBar).";
+    styles: [box_model, layout, surface, typography, motion, adwaita_chrome];
+    property showStartTitleButtons: Bool = true;
+    property showEndTitleButtons: Bool = true;
+    property showBackButton: Bool = true;
+    property showTitle: Bool = true;
+    property centeringPolicy: String = "loose";
+    property decorationLayout: String = "";
+    slot start;
+    slot title;
+    slot end;
+  }
+
+  provides component WindowTitle {
+    doc: "Libadwaita title and subtitle widget intended for placement in a HeaderBar title slot (AdwWindowTitle).";
+    styles: [box_model, surface, typography, motion];
+    property title: String;
+    property subtitle: String = "";
+    slot none;
+  }
+
+  provides component NavigationSplitView {
+    doc: "Libadwaita adaptive two-pane sidebar and content navigation layout (AdwNavigationSplitView).";
+    styles: [box_model, layout, surface, typography, motion];
+    property collapsed: Bool = false;
+    property showContent: Bool = true;
+    property minSidebarWidth: Int = 240;
+    property maxSidebarWidth: Int = 360;
+    property sidebarWidthFraction: Float = 0.25;
+    property sidebarWidthUnit: String = "sp";
+    property sidebarPosition: String = "start";
+    event collapseChange(collapsed: Bool);
+    event showContentChange(showContent: Bool);
+    slot sidebar;
+    slot content;
+  }
+
+  provides component NavigationView {
+    doc: "Libadwaita page-based navigation stack with push/pop transitions and swipe-back gestures (AdwNavigationView).";
+    styles: [box_model, surface, typography, motion];
+    property animateTransitions: Bool = true;
+    property popOnEscape: Bool = true;
+    property hhomogeneous: Bool = false;
+    property vhomogeneous: Bool = false;
+    property visiblePageTag: String = "";
+    event push(tag: String);
+    event pop(tag: String);
+    event visiblePageChange(tag: String);
+    event replaced();
+    slot default;
+  }
+
+  provides component NavigationPage {
+    doc: "Libadwaita navigation page hosted inside NavigationView or NavigationSplitView (AdwNavigationPage).";
+    styles: [box_model, surface, typography, motion];
+    property title: String;
+    property tag: String = "";
+    property canPop: Bool = true;
+    event showing();
+    event shown();
+    event hiding();
+    event hidden();
+    slot default;
+  }
+
+  provides component OverlaySplitView {
+    doc: "Libadwaita split view whose sidebar overlays content when collapsed (AdwOverlaySplitView).";
+    styles: [box_model, layout, surface, typography, motion];
+    property collapsed: Bool = false;
+    property showSidebar: Bool = true;
+    property pinSidebar: Bool = false;
+    property sidebarPosition: String = "start";
+    property minSidebarWidth: Int = 180;
+    property maxSidebarWidth: Int = 280;
+    property sidebarWidthFraction: Float = 0.25;
+    property sidebarWidthUnit: String = "sp";
+    property enableShowGesture: Bool = true;
+    property enableHideGesture: Bool = true;
+    event sidebarToggle(showSidebar: Bool);
+    slot sidebar;
+    slot content;
+  }
+
+  provides component ViewStack {
+    doc: "Libadwaita stack container switching between named application views (AdwViewStack).";
+    styles: [box_model, surface, typography, motion];
+    property visibleChildName: String = "";
+    property hhomogeneous: Bool = true;
+    property vhomogeneous: Bool = true;
+    property enableTransitions: Bool = false;
+    event change(name: String);
+    slot default;
+  }
+
+  provides component ViewSwitcher {
+    doc: "Libadwaita adaptive view switcher typically placed inside a HeaderBar (AdwViewSwitcher).";
+    styles: [box_model, layout, surface, typography, motion];
+    property activeName: String = "";
+    property policy: String = "narrow";
+    property pages: List(Any) = [];
+    event select(name: String);
+    slot none;
+  }
+
+  provides component ViewSwitcherBar {
+    doc: "Libadwaita bottom view switcher bar revealed in compact window layouts (AdwViewSwitcherBar).";
+    styles: [box_model, layout, surface, typography, motion, adwaita_chrome];
+    property activeName: String = "";
+    property reveal: Bool = true;
+    property pages: List(Any) = [];
+    event select(name: String);
+    slot none;
+  }
+
+  provides component TabView {
+    doc: "Libadwaita dynamic multi-tab document container with pinning and drag-reorder support (AdwTabView).";
+    styles: [box_model, surface, typography, motion];
+    property selectedIndex: Int = 0;
+    property defaultIcon: String = "";
+    property shortcuts: String = "all";
+    event select(index: Int);
+    event closePage(index: Int);
+    event reorder(fromIndex: Int, toIndex: Int);
+    event createWindow();
+    slot default;
+  }
+
+  provides component TabBar {
+    doc: "Libadwaita horizontal tab strip paired with TabView (AdwTabBar).";
+    styles: [box_model, layout, surface, typography, motion, adwaita_chrome];
+    property selectedIndex: Int = 0;
+    property autohide: Bool = true;
+    property expandTabs: Bool = true;
+    property inverted: Bool = false;
+    property tabsRevealed: Bool = true;
+    event select(index: Int);
+    event closeTab(index: Int);
+    slot startAction;
+    slot endAction;
+  }
+
+  provides component TabOverview {
+    doc: "Libadwaita grid overview of open tabs with live search and new-tab creation (AdwTabOverview).";
+    styles: [box_model, layout, surface, typography, motion];
+    property open: Bool = false;
+    property enableSearch: Bool = true;
+    property enableNewTab: Bool = true;
+    property showStartTitleButtons: Bool = true;
+    property showEndTitleButtons: Bool = true;
+    property inverted: Bool = false;
+    property searchActive: Bool = false;
+    event openChange(open: Bool);
+    event createTab();
+    slot default;
+    slot secondaryMenu;
+  }
+
+  // =========================================================================
+  // Feedback, Status & Responsive Clamping (Libadwaita)
+  // =========================================================================
+
+  provides component Banner {
+    doc: "Libadwaita persistent top notification banner with an optional action button (AdwBanner).";
+    styles: [box_model, layout, surface, typography, motion, adwaita_chrome];
+    property title: String;
+    property buttonLabel: String = "";
+    property buttonStyle: String = "default";
+    property revealed: Bool = true;
+    property useMarkup: Bool = false;
+    event buttonClick();
+    slot none;
+  }
+
+  provides component ToastOverlay {
+    doc: "Libadwaita container supporting transient in-app toast notifications (AdwToastOverlay).";
+    styles: [box_model, surface, typography, motion];
+    property message: String = "";
+    property timeout: Int = 5;
+    property buttonLabel: String = "";
+    property priority: String = "normal";
+    property useMarkup: Bool = false;
+    event dismiss();
+    event actionClick();
+    slot default;
+  }
+
+  provides component StatusPage {
+    doc: "Libadwaita full-pane empty, error, or welcome page with icon, title, and description (AdwStatusPage).";
+    styles: [box_model, layout, surface, typography, motion];
+    property title: String;
+    property description: String = "";
+    property iconName: String = "";
+    property compact: Bool = false;
+    slot default;
+  }
+
+  provides component Clamp {
+    doc: "Libadwaita responsive single-child container constraining maximum size for readability (AdwClamp).";
+    styles: [box_model, surface, typography, motion];
+    property maximumSize: Int = 600;
+    property tighteningThreshold: Int = 400;
+    property unit: String = "px";
+    property orientation: String = "horizontal";
+    slot default;
+  }
+
+  provides component ClampScrollable {
+    doc: "Libadwaita scrollable clamp container constraining the size of a scrollable child widget (AdwClampScrollable).";
+    styles: [box_model, surface, typography, motion];
+    property maximumSize: Int = 600;
+    property tighteningThreshold: Int = 400;
+    property unit: String = "px";
+    property orientation: String = "horizontal";
+    slot default;
+  }
+
+  // =========================================================================
+  // Preferences & Boxed List Rows (Libadwaita)
+  // =========================================================================
+
+  provides component PreferencesPage {
+    doc: "Libadwaita scrollable page of PreferencesGroup sections (AdwPreferencesPage).";
+    styles: [box_model, layout, surface, typography, motion];
+    property name: String = "";
+    property title: String = "";
+    property description: String = "";
+    property iconName: String = "";
+    property useUnderline: Bool = false;
+    property descriptionCentered: Bool = false;
+    slot default;
+  }
+
+  provides component PreferencesGroup {
+    doc: "Libadwaita grouped settings section with optional header title, description, and header suffix (AdwPreferencesGroup).";
+    styles: [box_model, layout, surface, typography, motion];
+    property title: String = "";
+    property description: String = "";
+    property separateRows: Bool = false;
+    slot default;
+    slot headerSuffix;
+  }
+
+  provides component ActionRow {
+    doc: "Libadwaita list row with title, subtitle, activatable state, and prefix/suffix slots (AdwActionRow).";
+    styles: [box_model, layout, surface, typography, motion];
+    property title: String;
+    property subtitle: String = "";
+    property activatable: Bool = false;
+    property titleLines: Int = 0;
+    property subtitleLines: Int = 0;
+    property subtitleSelectable: Bool = false;
+    property iconName: String = "";
+    property useUnderline: Bool = false;
+    event activate();
+    slot prefix;
+    slot suffix;
+  }
+
+  provides component ExpanderRow {
+    doc: "Libadwaita expandable list row revealing nested child rows (AdwExpanderRow).";
+    styles: [box_model, layout, surface, typography, motion];
+    property title: String;
+    property subtitle: String = "";
+    property expanded: Bool = false;
+    property enableExpansion: Bool = true;
+    property showEnableSwitch: Bool = false;
+    property titleLines: Int = 0;
+    property subtitleLines: Int = 0;
+    property iconName: String = "";
+    event expandChange(expanded: Bool);
+    event enableChange(enabled: Bool);
+    slot default;
+    slot prefix;
+    slot suffix;
+  }
+
+  provides component EntryRow {
+    doc: "Libadwaita preferences row with an inline text entry and optional apply button (AdwEntryRow).";
+    styles: [box_model, layout, surface, typography, motion];
+    property title: String;
+    property text: String = "";
+    property editable: Bool = true;
+    property showApplyButton: Bool = false;
+    property maxLength: Int = 0;
+    property inputPurpose: String = "free-form";
+    property activatesDefault: Bool = false;
+    event change(text: String);
+    event apply(text: String);
+    event entryActivated(text: String);
+    slot prefix;
+    slot suffix;
+  }
+
+  provides component PasswordEntryRow {
+    doc: "Libadwaita preferences row with a masked password entry and visibility toggle (AdwPasswordEntryRow).";
+    styles: [box_model, layout, surface, typography, motion];
+    property title: String;
+    property text: String = "";
+    property editable: Bool = true;
+    property showApplyButton: Bool = false;
+    property activatesDefault: Bool = false;
+    event change(text: String);
+    event apply(text: String);
+    event entryActivated(text: String);
+    slot prefix;
+    slot suffix;
+  }
+
+  provides component ComboRow {
+    doc: "Libadwaita preferences row with an integrated dropdown option selector (AdwComboRow).";
+    styles: [box_model, layout, surface, typography, motion];
+    property title: String;
+    property subtitle: String = "";
+    property items: List(String) = [];
+    property selected: Int = 0;
+    property enableSearch: Bool = false;
+    property useSubtitle: Bool = false;
+    property searchMatchMode: String = "prefix";
+    event select(index: Int, item: String);
+    slot prefix;
+  }
+
+  provides component SwitchRow {
+    doc: "Libadwaita preferences row with an integrated toggle switch (AdwSwitchRow).";
+    styles: [box_model, layout, surface, typography, motion];
+    property title: String;
+    property subtitle: String = "";
+    property active: Bool = false;
+    property iconName: String = "";
+    event change(active: Bool);
+    slot prefix;
+  }
+
+  provides component SpinRow {
+    doc: "Libadwaita preferences row with an integrated numeric spin button (AdwSpinRow).";
+    styles: [box_model, layout, surface, typography, motion];
+    property title: String;
+    property subtitle: String = "";
+    property value: Float = 0.0;
+    property min: Float = 0.0;
+    property max: Float = 100.0;
+    property step: Float = 1.0;
+    property climbRate: Float = 0.0;
+    property digits: Int = 0;
+    property numeric: Bool = true;
+    property snapToTicks: Bool = false;
+    property wrap: Bool = false;
+    event change(value: Float);
+    slot prefix;
+  }
+
+  provides component ButtonRow {
+    doc: "Libadwaita list row styled as a prominent clickable action button (AdwButtonRow).";
+    styles: [box_model, layout, surface, typography, motion];
+    property title: String;
+    property startIconName: String = "";
+    property endIconName: String = "";
+    property useUnderline: Bool = false;
+    event activate();
+    slot none;
+  }
+
+  // =========================================================================
+  // Avatars & Carousels (Libadwaita)
+  // =========================================================================
+
+  provides component Avatar {
+    doc: "Libadwaita circular user or entity avatar with image or auto-colored initials fallback (AdwAvatar).";
+    styles: [box_model, surface, typography, motion];
+    property size: Int = 48;
+    property text: String = "";
+    property showInitials: Bool = true;
+    property iconName: String = "";
+    property customImage: String = "";
+    slot none;
+  }
+
+  provides component Carousel {
+    doc: "Libadwaita swipeable paginated carousel container with spring physics (AdwCarousel).";
+    styles: [box_model, layout, surface, motion];
+    property position: Float = 0.0;
+    property interactive: Bool = true;
+    property allowMouseDrag: Bool = true;
+    property allowLongSwipes: Bool = false;
+    property allowScrollWheel: Bool = true;
+    property spacing: Int = 0;
+    property revealDuration: Int = 250;
+    event pageChange(index: Int);
+    slot default;
+  }
+
+  provides component CarouselIndicatorDots {
+    doc: "Libadwaita dot indicator strip synchronized with a Carousel (AdwCarouselIndicatorDots).";
+    styles: [box_model, surface, motion];
+    property pageCount: Int = 0;
+    property position: Float = 0.0;
+    property orientation: String = "horizontal";
+    slot none;
+  }
+
+  provides component CarouselIndicatorLines {
+    doc: "Libadwaita line indicator strip synchronized with a Carousel (AdwCarouselIndicatorLines).";
+    styles: [box_model, surface, motion];
+    property pageCount: Int = 0;
+    property position: Float = 0.0;
+    property orientation: String = "horizontal";
+    slot none;
+  }
+
+  // =========================================================================
+  // Adaptive Dialogs (Libadwaita)
+  // =========================================================================
+
+  provides component Dialog {
+    doc: "Libadwaita adaptive modal dialog presenting as a floating window or bottom sheet (AdwDialog).";
+    styles: [box_model, surface, typography, motion, adwaita_chrome];
+    property open: Bool = false;
+    property title: String = "";
+    property canClose: Bool = true;
+    property contentWidth: Int = 480;
+    property contentHeight: Int = 360;
+    property followsContentSize: Bool = false;
+    property presentationMode: String = "auto";
+    event close();
+    event closeAttempt();
+    slot default;
+  }
+
+  provides component AlertDialog {
+    doc: "Libadwaita adaptive modal alert dialog with heading, body, and named response actions (AdwAlertDialog).";
+    styles: [box_model, surface, typography, motion, adwaita_chrome];
+    property open: Bool = false;
+    property heading: String;
+    property body: String = "";
+    property bodyUseMarkup: Bool = false;
+    property responses: List(Any) = [];
+    property defaultResponse: String = "";
+    property closeResponse: String = "cancel";
+    property preferWideLayout: Bool = false;
+    event response(id: String);
+    event close();
+    slot extraChild;
+  }
+
+  provides component PreferencesDialog {
+    doc: "Libadwaita modal preferences dialog hosting searchable PreferencesPage tabs (AdwPreferencesDialog).";
+    styles: [box_model, surface, typography, motion, adwaita_chrome];
+    property open: Bool = false;
+    property title: String = "Preferences";
+    property visiblePageName: String = "";
+    property searchEnabled: Bool = true;
+    property contentWidth: Int = 640;
+    property contentHeight: Int = 576;
+    event close();
+    event pageChange(name: String);
+    slot default;
+  }
+
+  provides component AboutDialog {
+    doc: "Libadwaita standardized application About dialog with credits, version, and license details (AdwAboutDialog).";
+    styles: [box_model, surface, typography, motion, adwaita_chrome];
+    property open: Bool = false;
+    property applicationName: String;
+    property version: String = "";
+    property developerName: String = "";
+    property applicationIcon: String = "";
+    property comments: String = "";
+    property website: String = "";
+    property issueUrl: String = "";
+    property supportUrl: String = "";
+    property copyright: String = "";
+    property licenseType: String = "unknown";
+    property releaseNotes: String = "";
+    event close();
+    slot none;
+  }
+
+  // =========================================================================
+  // Controls & Adaptive Containers (Libadwaita)
+  // =========================================================================
+
+  provides component SplitButton {
+    doc: "Libadwaita combined primary action button and dropdown menu button (AdwSplitButton).";
+    styles: [box_model, layout, surface, typography, motion];
+    property label: String = "";
+    property iconName: String = "";
+    property dropdownTooltip: String = "";
+    property useUnderline: Bool = false;
+    property canShrink: Bool = false;
+    event click();
+    event activate();
+    slot popover;
+    slot child;
+  }
+
+  provides component Bin {
+    doc: "Libadwaita lightweight single-child container base widget for custom composite widgets (AdwBin).";
+    styles: [box_model, surface, typography, motion];
+    slot default;
+  }
+
+  provides component BreakpointBin {
+    doc: "Libadwaita container applying responsive layout breakpoints based on its own allocated size (AdwBreakpointBin).";
+    styles: [box_model, surface, typography, motion];
+    property width: Int = 0;
+    property height: Int = 0;
+    property currentBreakpoint: String = "";
+    event breakpointChange(name: String);
+    slot default;
+  }
+
+  provides component BottomSheet {
+    doc: "Libadwaita slide-up bottom sheet container with drag handle and optional bottom bar (AdwBottomSheet).";
+    styles: [box_model, surface, typography, motion, adwaita_chrome];
+    property open: Bool = false;
+    property modal: Bool = true;
+    property canOpen: Bool = true;
+    property canClose: Bool = true;
+    property showDragHandle: Bool = true;
+    property fullWidth: Bool = true;
+    property align: Float = 0.5;
+    property revealBottomBar: Bool = true;
+    event openChange(open: Bool);
+    event closeAttempt();
+    slot default;
+    slot sheet;
+    slot bottomBar;
+  }
+
+  provides component Flap {
+    doc: "Libadwaita adaptive container showing a sidebar flap alongside or overlaid above content (AdwFlap).";
+    styles: [box_model, surface, typography, motion];
+    property revealFlap: Bool = true;
+    property foldPolicy: String = "auto";
+    property foldDuration: Int = 250;
+    property folded: Bool = false;
+    property flapPosition: String = "start";
+    property locked: Bool = false;
+    property modal: Bool = true;
+    property swipeToOpen: Bool = true;
+    property swipeToClose: Bool = true;
+    property transitionType: String = "over";
+    event revealChange(revealed: Bool);
+    event foldChange(folded: Bool);
+    slot default;
+    slot flap;
+    slot separator;
+  }
+
+  provides component Leaflet {
+    doc: "Libadwaita adaptive multi-child container folding into a swipeable stack when narrow (AdwLeaflet).";
+    styles: [box_model, surface, typography, motion];
+    property canUnfold: Bool = true;
+    property folded: Bool = false;
+    property visibleChildName: String = "";
+    property transitionType: String = "over";
+    property canNavigateBack: Bool = false;
+    property canNavigateForward: Bool = false;
+    property homogeneous: Bool = false;
+    property foldThresholdPolicy: String = "minimum";
+    event foldChange(folded: Bool);
+    event visibleChildChange(name: String);
+    slot default;
+  }
+
+  provides component Squeezer {
+    doc: "Libadwaita adaptive container displaying the first child that fits within the allocated size (AdwSqueezer).";
+    styles: [box_model, surface, typography, motion];
+    property homogeneous: Bool = true;
+    property switchThresholdPolicy: String = "natural";
+    property allowNone: Bool = false;
+    property transitionType: String = "none";
+    property transitionDuration: Int = 200;
+    property interpolateSize: Bool = false;
+    property xalign: Float = 0.5;
+    property yalign: Float = 0.5;
+    event visibleChildChange(name: String);
+    slot default;
+  }
+}

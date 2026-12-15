@@ -9,8 +9,9 @@ pub use yuai_source_rust::{
 pub mod gtk4_render;
 
 pub const PORT_MANIFEST_JSON: &str = include_str!("../gtk4.port.json");
+pub const ADWAITA_PACK_MANIFEST_JSON: &str = include_str!("../adwaita.pack.json");
 
-/// Build the default GTK4 / Libadwaita Linux desktop Target descriptor.
+/// Build the default GTK4 Linux desktop Target descriptor.
 pub fn default_target(scheme: impl Into<String>, width: u32) -> Target {
     Target {
         port: "gtk4".into(),
@@ -24,8 +25,9 @@ pub fn default_target(scheme: impl Into<String>, width: u32) -> Target {
             "native_tooltips".into(),
             "keybindings".into(),
             "csd".into(),
-            "adwaita".into(),
+            "gtk_css".into(),
         ],
+        packs: Vec::new(),
     }
 }
 
@@ -298,5 +300,55 @@ component Main {
 
         driver.set_scheme("light", 1200);
         assert!(driver.gtk_css.contains("background: #fafafa;"), "{}", driver.gtk_css);
+    }
+
+    #[test]
+    fn gtk4_port_and_adwaita_pack_manifests_separate_cleanly_and_compose() {
+        let gtk4_loaded = yuai::ports::load_manifest_from_json(PORT_MANIFEST_JSON)
+            .expect("gtk4.port.json loads cleanly");
+        assert_eq!(gtk4_loaded.ports.len(), 1);
+        let gtk4 = &gtk4_loaded.ports[0];
+        assert_eq!(gtk4.name, "gtk4");
+        assert!(!gtk4.is_pack());
+        assert_eq!(gtk4.components.len(), 60);
+        assert!(gtk4.widgets.contains("Box"));
+        assert!(gtk4.widgets.contains("HeaderBar"));
+        assert!(gtk4.widgets.contains("Window"));
+        assert!(!gtk4.widgets.contains("ToolbarView"));
+        assert!(!gtk4.widgets.contains("NavigationSplitView"));
+
+        let std_bundle = gtk4_loaded.bundle.expect("gtk4.port.json embeds module std bundle");
+        let std_names: Vec<&str> = std_bundle.components.iter().map(|c| c.name.as_str()).collect();
+        for expected in [
+            "std::Box",
+            "std::Column",
+            "std::Row",
+            "std::Text",
+            "std::Heading",
+            "std::Button",
+            "std::Image",
+            "std::ScrollView",
+            "std::Dialog",
+        ] {
+            assert!(std_names.contains(&expected), "missing {}", expected);
+        }
+
+        let adw = yuai::ports::port_def_from_json(ADWAITA_PACK_MANIFEST_JSON)
+            .expect("adwaita.pack.json parses cleanly");
+        assert_eq!(adw.name, "adwaita");
+        assert!(adw.is_pack());
+        assert!(adw.is_compatible_with("gtk4"));
+        assert!(!adw.is_compatible_with("web"));
+        assert_eq!(adw.components.len(), 44);
+        assert!(adw.widgets.contains("ToolbarView"));
+        assert!(adw.widgets.contains("NavigationSplitView"));
+        assert!(adw.widgets.contains("ActionRow"));
+
+        let mut caps = yuai::ports::PortCapabilities::from_port_def(gtk4);
+        caps.attach_pack(&adw).expect("attach adwaita onto gtk4");
+        assert!(caps.provides_pack("adwaita"));
+        assert!(caps.provides_widget("gtk4::Box"));
+        assert!(caps.provides_widget("adwaita::ToolbarView"));
+        assert!(caps.provides_widget("adwaita::HeaderBar"));
     }
 }
