@@ -83,11 +83,17 @@ pub fn generate_gtk_css(host: &YuaiHost) -> String {
                 }
             }
             let pseudo = match sr.state.as_str() {
-                "hover" => ":hover",
-                "active" | "pressed" => ":active",
-                "focus" => ":focus",
-                "disabled" => ":disabled",
-                other => other,
+                "hover" => ":hover".to_string(),
+                "active" | "pressed" => ":active".to_string(),
+                "focus" => ":focus".to_string(),
+                "focus-visible" => ":focus-visible".to_string(),
+                "focus-within" => ":focus-within".to_string(),
+                "disabled" => ":disabled".to_string(),
+                "checked" => ":checked".to_string(),
+                "selected" => ":selected".to_string(),
+                "backdrop" => ":backdrop".to_string(),
+                other if other.starts_with(':') => other.to_string(),
+                other => format!(":{}", other),
             };
             write_gtk_rule(&mut css, &format!(".{}{}", sdef.class_name, pseudo), &sprops);
         }
@@ -101,10 +107,47 @@ fn write_gtk_rule(out: &mut String, selector: &str, props: &BTreeMap<String, Str
     for (k, v) in props {
         let gtk_prop = match k.as_str() {
             "corner-radius" => "border-radius",
-            "background" => "background-color",
-            "padding" | "margin" | "border" | "border-radius" | "color" | "font-family"
-            | "font-weight" | "font-size" | "opacity" | "min-width" | "min-height"
-            | "box-shadow" => k.as_str(),
+            "gap" => "border-spacing",
+            // Box model (native GTK4 CSS)
+            "padding" | "padding-top" | "padding-right" | "padding-bottom" | "padding-left"
+            | "margin" | "margin-top" | "margin-right" | "margin-bottom" | "margin-left"
+            | "border" | "border-width" | "border-style" | "border-color"
+            | "border-top" | "border-right" | "border-bottom" | "border-left"
+            | "border-top-width" | "border-right-width" | "border-bottom-width" | "border-left-width"
+            | "border-top-style" | "border-right-style" | "border-bottom-style" | "border-left-style"
+            | "border-top-color" | "border-right-color" | "border-bottom-color" | "border-left-color"
+            | "border-radius"
+            | "border-top-left-radius" | "border-top-right-radius"
+            | "border-bottom-right-radius" | "border-bottom-left-radius"
+            | "border-image" | "border-image-source" | "border-image-repeat"
+            | "border-image-slice" | "border-image-width"
+            | "border-spacing"
+            | "outline" | "outline-color" | "outline-width" | "outline-style" | "outline-offset"
+            | "min-width" | "min-height"
+            // Typography (native GTK4 CSS)
+            | "color" | "caret-color"
+            | "font" | "font-family" | "font-size" | "font-weight" | "font-style"
+            | "font-variant" | "font-stretch" | "font-kerning"
+            | "font-feature-settings" | "font-variation-settings"
+            | "font-variant-ligatures" | "font-variant-position" | "font-variant-caps"
+            | "font-variant-numeric" | "font-variant-alternates" | "font-variant-east-asian"
+            | "letter-spacing" | "line-height"
+            | "text-decoration" | "text-decoration-line" | "text-decoration-color" | "text-decoration-style"
+            | "text-shadow" | "text-transform"
+            // Backgrounds, filters, transforms, motion (native GTK4 CSS)
+            | "background" | "background-color" | "background-image"
+            | "background-size" | "background-position" | "background-repeat"
+            | "background-clip" | "background-origin"
+            | "opacity" | "box-shadow"
+            | "filter" | "transform" | "transform-origin"
+            | "transition" | "transition-property" | "transition-duration"
+            | "transition-timing-function" | "transition-delay"
+            | "animation" | "animation-name" | "animation-duration"
+            | "animation-timing-function" | "animation-iteration-count"
+            | "animation-direction" | "animation-play-state"
+            | "animation-delay" | "animation-fill-mode" => k.as_str(),
+            // Widget-level properties (display, flex-*, overflow, cursor, width/height, text-align, etc.)
+            // are intentionally excluded from GtkCssProvider to avoid GTK CSS parse warnings.
             _ => continue,
         };
         decls.push(format!("  {}: {};", gtk_prop, v));
@@ -248,12 +291,12 @@ component Main {
             BTreeMap::new(),
         );
         let mut driver = Gtk4Driver::new(host);
-        assert!(driver.gtk_css.contains("background-color: #1e1e1e;"), "{}", driver.gtk_css);
+        assert!(driver.gtk_css.contains("background: #1e1e1e;"), "{}", driver.gtk_css);
         assert!(driver.gtk_css.contains("border-radius: 8px;"), "{}", driver.gtk_css);
         assert!(driver.gtk_css.contains(":hover"), "{}", driver.gtk_css);
         assert!(driver.gtk_css.contains("1px solid #3584e4"), "{}", driver.gtk_css);
 
         driver.set_scheme("light", 1200);
-        assert!(driver.gtk_css.contains("background-color: #fafafa;"), "{}", driver.gtk_css);
+        assert!(driver.gtk_css.contains("background: #fafafa;"), "{}", driver.gtk_css);
     }
 }
