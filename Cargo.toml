@@ -1,0 +1,16 @@
+[package]
+name = "yuai-target-gtk4"
+version = "0.1.0"
+edition = "2021"
+description = "GTK4 / Libadwaita Linux desktop target driver and port manifest for Yuai"
+license = "MIT"
+
+[features]
+default = []
+# Enable on Linux (with libgtk-4-dev installed) to compile the native `gtk4::Widget` renderer.
+gtk4 = ["dep:gtk4"]
+
+[dependencies]
+yuai = { path = "../yuai" }
+yuai-source-rust = { path = "../yuai-source-rust" }
+gtk4 = { version = "0.9", optional = true }
