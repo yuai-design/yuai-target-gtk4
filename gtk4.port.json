@@ -9,47 +9,443 @@
   ],
   "widgets": [
     "HeaderBar",
+    "WindowTitle",
+    "ToolbarView",
     "NavigationSplitView",
-    "ToastOverlay",
-    "ActionRow",
+    "OverlaySplitView",
+    "NavigationView",
+    "NavigationPage",
+    "ViewStack",
+    "ViewSwitcher",
+    "ViewSwitcherBar",
+    "TabView",
+    "TabBar",
+    "TabOverview",
+    "Paned",
+    "Clamp",
+    "CenterBox",
+    "Expander",
+    "Notebook",
+    "Revealer",
+    "Overlay",
+    "Frame",
+    "AspectFrame",
+    "PreferencesDialog",
+    "PreferencesPage",
     "PreferencesGroup",
+    "ActionRow",
+    "ExpanderRow",
+    "SwitchRow",
+    "ComboRow",
+    "EntryRow",
+    "PasswordEntryRow",
+    "SpinRow",
+    "ButtonRow",
+    "StatusPage",
+    "Banner",
+    "ToastOverlay",
+    "AlertDialog",
+    "Dialog",
+    "BottomSheet",
+    "AboutDialog",
     "Popover",
+    "PopoverMenu",
+    "MenuButton",
+    "SplitButton",
+    "SearchBar",
+    "SearchEntry",
+    "ActionBar",
+    "SpinButton",
+    "Scale",
+    "DropDown",
+    "PasswordEntry",
+    "TextView",
+    "EditableLabel",
+    "Calendar",
+    "ColorDialogButton",
+    "FontDialogButton",
+    "FileDialog",
+    "ToggleButton",
+    "LinkButton",
+    "ColumnView",
+    "ListView",
+    "GridView",
+    "FlowBox",
+    "ProgressBar",
+    "LevelBar",
+    "Spinner",
+    "Separator",
+    "Image",
+    "Picture",
+    "Avatar",
     "DrawingArea",
-    "ColumnView"
+    "GLArea",
+    "Video",
+    "InfoBar",
+    "Carousel",
+    "CarouselIndicatorDots",
+    "CarouselIndicatorLines"
   ],
   "components": [
     {
       "name": "HeaderBar",
-      "doc": "GTK4 / Libadwaita client-side decorated title bar.",
+      "doc": "GTK4 / Libadwaita client-side decorated title bar (AdwHeaderBar / GtkHeaderBar).",
       "properties": [
         { "name": "title", "ty": "String", "default": "" },
         { "name": "subtitle", "ty": "String", "default": "" },
-        { "name": "showWindowControls", "ty": "Bool", "default": true }
+        { "name": "showWindowControls", "ty": "Bool", "default": true },
+        { "name": "showStartTitleButtons", "ty": "Bool", "default": true },
+        { "name": "showEndTitleButtons", "ty": "Bool", "default": true },
+        { "name": "centeringPolicy", "ty": "String", "default": "loose" },
+        { "name": "decorationLayout", "ty": "String", "default": "" }
       ],
       "events": [],
       "slots": { "default": false, "named": ["start", "title", "end"] }
     },
     {
+      "name": "WindowTitle",
+      "doc": "Libadwaita title and subtitle widget intended for placement in a HeaderBar title slot (AdwWindowTitle).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "subtitle", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ToolbarView",
+      "doc": "Libadwaita layout container pairing main content with top and bottom toolbars (AdwToolbarView).",
+      "properties": [
+        { "name": "topBarStyle", "ty": "String", "default": "flat" },
+        { "name": "bottomBarStyle", "ty": "String", "default": "flat" },
+        { "name": "revealTopBars", "ty": "Bool", "default": true },
+        { "name": "revealBottomBars", "ty": "Bool", "default": true },
+        { "name": "extendContentToTopEdge", "ty": "Bool", "default": false },
+        { "name": "extendContentToBottomEdge", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["top", "bottom"] }
+    },
+    {
       "name": "NavigationSplitView",
-      "doc": "Adaptive two-pane sidebar and content navigation layout.",
+      "doc": "Adaptive Libadwaita two-pane sidebar and content navigation layout (AdwNavigationSplitView).",
       "properties": [
         { "name": "collapsed", "ty": "Bool", "default": false },
         { "name": "showContent", "ty": "Bool", "default": true },
         { "name": "minSidebarWidth", "ty": "Int", "default": 240 },
-        { "name": "maxSidebarWidth", "ty": "Int", "default": 360 }
+        { "name": "maxSidebarWidth", "ty": "Int", "default": 360 },
+        { "name": "sidebarWidthFraction", "ty": "Float", "default": 0.25 },
+        { "name": "sidebarPosition", "ty": "String", "default": "start" }
       ],
       "events": [
-        { "name": "collapseChange", "params": [{ "name": "collapsed", "ty": "Bool" }] }
+        { "name": "collapseChange", "params": [{ "name": "collapsed", "ty": "Bool" }] },
+        { "name": "showContentChange", "params": [{ "name": "showContent", "ty": "Bool" }] }
       ],
       "slots": { "default": false, "named": ["sidebar", "content"] }
     },
     {
+      "name": "OverlaySplitView",
+      "doc": "Libadwaita split view whose sidebar overlays content when collapsed (AdwOverlaySplitView).",
+      "properties": [
+        { "name": "collapsed", "ty": "Bool", "default": false },
+        { "name": "showSidebar", "ty": "Bool", "default": true },
+        { "name": "pinSidebar", "ty": "Bool", "default": false },
+        { "name": "sidebarPosition", "ty": "String", "default": "start" },
+        { "name": "minSidebarWidth", "ty": "Int", "default": 180 },
+        { "name": "maxSidebarWidth", "ty": "Int", "default": 280 },
+        { "name": "sidebarWidthFraction", "ty": "Float", "default": 0.25 },
+        { "name": "enableShowGesture", "ty": "Bool", "default": true },
+        { "name": "enableHideGesture", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "sidebarToggle", "params": [{ "name": "showSidebar", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": ["sidebar", "content"] }
+    },
+    {
+      "name": "NavigationView",
+      "doc": "Libadwaita page-based navigation stack with push/pop transitions and swipe-back gestures (AdwNavigationView).",
+      "properties": [
+        { "name": "animateTransitions", "ty": "Bool", "default": true },
+        { "name": "popOnEscape", "ty": "Bool", "default": true },
+        { "name": "visiblePageTag", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "push", "params": [{ "name": "tag", "ty": "String" }] },
+        { "name": "pop", "params": [{ "name": "tag", "ty": "String" }] },
+        { "name": "visiblePageChange", "params": [{ "name": "tag", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "NavigationPage",
+      "doc": "Libadwaita navigation page hosted inside NavigationView or NavigationSplitView (AdwNavigationPage).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "tag", "ty": "String", "default": "" },
+        { "name": "canPop", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "showing", "params": [] },
+        { "name": "shown", "params": [] },
+        { "name": "hiding", "params": [] },
+        { "name": "hidden", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ViewStack",
+      "doc": "Libadwaita stack container switching between named application views (AdwViewStack).",
+      "properties": [
+        { "name": "visibleChild", "ty": "String", "default": "" },
+        { "name": "hhomogeneous", "ty": "Bool", "default": true },
+        { "name": "vhomogeneous", "ty": "Bool", "default": true },
+        { "name": "enableTransitions", "ty": "Bool", "default": false },
+        { "name": "transitionDuration", "ty": "Int", "default": 200 }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "name", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ViewSwitcher",
+      "doc": "Libadwaita adaptive view switcher typically placed inside a HeaderBar (AdwViewSwitcher).",
+      "properties": [
+        { "name": "activeName", "ty": "String", "default": "" },
+        { "name": "policy", "ty": "String", "default": "narrow" },
+        { "name": "pages", "ty": "List(Any)", "default": [] }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "name", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ViewSwitcherBar",
+      "doc": "Libadwaita bottom view switcher bar revealed in compact window layouts (AdwViewSwitcherBar).",
+      "properties": [
+        { "name": "activeName", "ty": "String", "default": "" },
+        { "name": "reveal", "ty": "Bool", "default": true },
+        { "name": "pages", "ty": "List(Any)", "default": [] }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "name", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "TabView",
+      "doc": "Libadwaita dynamic multi-tab document container with pinning and drag-reorder support (AdwTabView).",
+      "properties": [
+        { "name": "selectedIndex", "ty": "Int", "default": 0 },
+        { "name": "defaultIcon", "ty": "String", "default": "" },
+        { "name": "shortcuts", "ty": "String", "default": "all" }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "closePage", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "reorder", "params": [{ "name": "fromIndex", "ty": "Int" }, { "name": "toIndex", "ty": "Int" }] },
+        { "name": "createWindow", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "TabBar",
+      "doc": "Libadwaita horizontal tab strip paired with TabView (AdwTabBar).",
+      "properties": [
+        { "name": "selectedIndex", "ty": "Int", "default": 0 },
+        { "name": "autohide", "ty": "Bool", "default": true },
+        { "name": "expandTabs", "ty": "Bool", "default": true },
+        { "name": "inverted", "ty": "Bool", "default": false },
+        { "name": "tabsRevealed", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "closeTab", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["startAction", "endAction"] }
+    },
+    {
+      "name": "TabOverview",
+      "doc": "Libadwaita grid overview of open tabs with live search and new-tab creation (AdwTabOverview).",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "enableSearch", "ty": "Bool", "default": true },
+        { "name": "enableNewTab", "ty": "Bool", "default": true },
+        { "name": "showStartTitleButtons", "ty": "Bool", "default": true },
+        { "name": "showEndTitleButtons", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] },
+        { "name": "createTab", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["secondaryMenu"] }
+    },
+    {
+      "name": "Paned",
+      "doc": "GTK4 two-pane resizable split container with draggable divider (GtkPaned).",
+      "properties": [
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "position", "ty": "Int", "default": 240 },
+        { "name": "wideHandle", "ty": "Bool", "default": false },
+        { "name": "resizeStartChild", "ty": "Bool", "default": true },
+        { "name": "resizeEndChild", "ty": "Bool", "default": true },
+        { "name": "shrinkStartChild", "ty": "Bool", "default": true },
+        { "name": "shrinkEndChild", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "positionChange", "params": [{ "name": "position", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["start", "end"] }
+    },
+    {
+      "name": "Clamp",
+      "doc": "Libadwaita responsive single-child container constraining maximum size for readability (AdwClamp).",
+      "properties": [
+        { "name": "maximumSize", "ty": "Int", "default": 600 },
+        { "name": "tighteningThreshold", "ty": "Int", "default": 400 },
+        { "name": "unit", "ty": "String", "default": "px" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "CenterBox",
+      "doc": "GTK4 three-slot layout container with start, centered, and end children (GtkCenterBox).",
+      "properties": [
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "shrinkCenterLast", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["start", "center", "end"] }
+    },
+    {
+      "name": "Expander",
+      "doc": "GTK4 collapsible disclosure container with a clickable header label (GtkExpander).",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "expanded", "ty": "Bool", "default": false },
+        { "name": "resizeToplevel", "ty": "Bool", "default": false },
+        { "name": "useUnderline", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "expandChange", "params": [{ "name": "expanded", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["label"] }
+    },
+    {
+      "name": "Notebook",
+      "doc": "GTK4 classic tabbed container with configurable tab strip placement (GtkNotebook).",
+      "properties": [
+        { "name": "currentPage", "ty": "Int", "default": 0 },
+        { "name": "tabPos", "ty": "String", "default": "top" },
+        { "name": "showTabs", "ty": "Bool", "default": true },
+        { "name": "showBorder", "ty": "Bool", "default": true },
+        { "name": "scrollable", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "switchPage", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "reorder", "params": [{ "name": "fromIndex", "ty": "Int" }, { "name": "toIndex", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["actionStart", "actionEnd"] }
+    },
+    {
+      "name": "Revealer",
+      "doc": "GTK4 animated container that smoothly reveals or hides its child (GtkRevealer).",
+      "properties": [
+        { "name": "revealChild", "ty": "Bool", "default": false },
+        { "name": "transitionType", "ty": "String", "default": "slide-down" },
+        { "name": "transitionDuration", "ty": "Int", "default": 250 }
+      ],
+      "events": [
+        { "name": "revealComplete", "params": [{ "name": "revealed", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Overlay",
+      "doc": "GTK4 container layering floating overlay widgets above a main child (GtkOverlay).",
+      "properties": [
+        { "name": "clipOverlay", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["overlay"] }
+    },
+    {
+      "name": "Frame",
+      "doc": "GTK4 bordered container with an optional frame title label (GtkFrame).",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "labelXalign", "ty": "Float", "default": 0.0 }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["label"] }
+    },
+    {
+      "name": "AspectFrame",
+      "doc": "GTK4 container constraining its child to a fixed aspect ratio (GtkAspectFrame).",
+      "properties": [
+        { "name": "ratio", "ty": "Float", "default": 1.0 },
+        { "name": "xalign", "ty": "Float", "default": 0.5 },
+        { "name": "yalign", "ty": "Float", "default": 0.5 },
+        { "name": "obeyChild", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "PreferencesDialog",
+      "doc": "Libadwaita modal preferences dialog hosting searchable PreferencesPage tabs (AdwPreferencesDialog).",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "title", "ty": "String", "default": "Preferences" },
+        { "name": "visiblePageName", "ty": "String", "default": "" },
+        { "name": "searchEnabled", "ty": "Bool", "default": true },
+        { "name": "contentWidth", "ty": "Int", "default": 640 },
+        { "name": "contentHeight", "ty": "Int", "default": 576 }
+      ],
+      "events": [
+        { "name": "close", "params": [] },
+        { "name": "pageChange", "params": [{ "name": "name", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "PreferencesPage",
+      "doc": "Libadwaita scrollable page of PreferencesGroup sections (AdwPreferencesPage).",
+      "properties": [
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "description", "ty": "String", "default": "" },
+        { "name": "iconName", "ty": "String", "default": "" },
+        { "name": "useUnderline", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "PreferencesGroup",
+      "doc": "Libadwaita grouped settings section with optional header title, description, and header suffix (AdwPreferencesGroup).",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "description", "ty": "String", "default": "" },
+        { "name": "separateRows", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["headerSuffix"] }
+    },
+    {
       "name": "ActionRow",
-      "doc": "Libadwaita list row with title, subtitle, prefix, and suffix slots.",
+      "doc": "Libadwaita list row with title, subtitle, activatable state, and prefix/suffix slots (AdwActionRow).",
       "properties": [
         { "name": "title", "ty": "String", "required": true },
         { "name": "subtitle", "ty": "String", "default": "" },
-        { "name": "activatable", "ty": "Bool", "default": false }
+        { "name": "activatable", "ty": "Bool", "default": false },
+        { "name": "titleLines", "ty": "Int", "default": 0 },
+        { "name": "subtitleLines", "ty": "Int", "default": 0 },
+        { "name": "iconName", "ty": "String", "default": "" },
+        { "name": "useUnderline", "ty": "Bool", "default": false }
       ],
       "events": [
         { "name": "activate", "params": [] }
@@ -57,38 +453,785 @@
       "slots": { "default": false, "named": ["prefix", "suffix"] }
     },
     {
-      "name": "PreferencesGroup",
-      "doc": "Grouped settings section with optional header title and description.",
+      "name": "ExpanderRow",
+      "doc": "Libadwaita expandable list row revealing nested child rows (AdwExpanderRow).",
       "properties": [
-        { "name": "title", "ty": "String", "default": "" },
-        { "name": "description", "ty": "String", "default": "" }
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "expanded", "ty": "Bool", "default": false },
+        { "name": "enableExpansion", "ty": "Bool", "default": true },
+        { "name": "showEnableSwitch", "ty": "Bool", "default": false },
+        { "name": "iconName", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "expandChange", "params": [{ "name": "expanded", "ty": "Bool" }] },
+        { "name": "enableChange", "params": [{ "name": "enabled", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["prefix", "suffix"] }
+    },
+    {
+      "name": "SwitchRow",
+      "doc": "Libadwaita preferences row with an integrated toggle switch (AdwSwitchRow).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "active", "ty": "Bool", "default": false },
+        { "name": "iconName", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "active", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": ["prefix"] }
+    },
+    {
+      "name": "ComboRow",
+      "doc": "Libadwaita preferences row with an integrated dropdown option selector (AdwComboRow).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "items", "ty": "List(String)", "default": [] },
+        { "name": "selected", "ty": "Int", "default": 0 },
+        { "name": "enableSearch", "ty": "Bool", "default": false },
+        { "name": "useSubtitle", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }, { "name": "item", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["prefix"] }
+    },
+    {
+      "name": "EntryRow",
+      "doc": "Libadwaita preferences row with an inline text entry and optional apply button (AdwEntryRow).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "editable", "ty": "Bool", "default": true },
+        { "name": "showApplyButton", "ty": "Bool", "default": false },
+        { "name": "maxLength", "ty": "Int", "default": 0 },
+        { "name": "inputPurpose", "ty": "String", "default": "free-form" }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "apply", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "entryActivated", "params": [{ "name": "text", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["prefix", "suffix"] }
+    },
+    {
+      "name": "PasswordEntryRow",
+      "doc": "Libadwaita preferences row with a masked password entry and visibility toggle (AdwPasswordEntryRow).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "editable", "ty": "Bool", "default": true },
+        { "name": "showApplyButton", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "apply", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "entryActivated", "params": [{ "name": "text", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["prefix", "suffix"] }
+    },
+    {
+      "name": "SpinRow",
+      "doc": "Libadwaita preferences row with an integrated numeric spin button (AdwSpinRow).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 100.0 },
+        { "name": "step", "ty": "Float", "default": 1.0 },
+        { "name": "digits", "ty": "Int", "default": 0 },
+        { "name": "numeric", "ty": "Bool", "default": true },
+        { "name": "wrap", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["prefix"] }
+    },
+    {
+      "name": "ButtonRow",
+      "doc": "Libadwaita list row styled as a prominent clickable action button (AdwButtonRow).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "startIconName", "ty": "String", "default": "" },
+        { "name": "endIconName", "ty": "String", "default": "" },
+        { "name": "useUnderline", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "activate", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "StatusPage",
+      "doc": "Libadwaita full-pane empty, error, or welcome page with icon, title, and description (AdwStatusPage).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "description", "ty": "String", "default": "" },
+        { "name": "iconName", "ty": "String", "default": "" },
+        { "name": "compact", "ty": "Bool", "default": false }
       ],
       "events": [],
-      "slots": { "default": true, "named": ["headerSuffix"] }
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Banner",
+      "doc": "Libadwaita persistent top notification banner with an optional action button (AdwBanner).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "buttonLabel", "ty": "String", "default": "" },
+        { "name": "revealed", "ty": "Bool", "default": true },
+        { "name": "useMarkup", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "buttonClick", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
     },
     {
       "name": "ToastOverlay",
-      "doc": "Container supporting transient Libadwaita toast notifications.",
+      "doc": "Libadwaita container supporting transient in-app toast notifications (AdwToastOverlay).",
       "properties": [
         { "name": "message", "ty": "String", "default": "" },
-        { "name": "timeout", "ty": "Int", "default": 5 }
+        { "name": "timeout", "ty": "Int", "default": 5 },
+        { "name": "buttonLabel", "ty": "String", "default": "" },
+        { "name": "priority", "ty": "String", "default": "normal" }
       ],
       "events": [
-        { "name": "dismiss", "params": [] }
+        { "name": "dismiss", "params": [] },
+        { "name": "actionClick", "params": [] }
       ],
       "slots": { "default": true, "named": [] }
     },
     {
-      "name": "Popover",
-      "doc": "Floating contextual popover anchored to its parent widget.",
+      "name": "AlertDialog",
+      "doc": "Libadwaita adaptive modal alert dialog with heading, body, and response actions (AdwAlertDialog).",
       "properties": [
         { "name": "open", "ty": "Bool", "default": false },
-        { "name": "position", "ty": "String", "default": "bottom" }
+        { "name": "heading", "ty": "String", "required": true },
+        { "name": "body", "ty": "String", "default": "" },
+        { "name": "responses", "ty": "List(Any)", "default": [] },
+        { "name": "defaultResponse", "ty": "String", "default": "" },
+        { "name": "closeResponse", "ty": "String", "default": "cancel" },
+        { "name": "preferWideLayout", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "response", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "close", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["extraChild"] }
+    },
+    {
+      "name": "Dialog",
+      "doc": "Libadwaita adaptive modal dialog presenting as a floating window or bottom sheet (AdwDialog).",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "canClose", "ty": "Bool", "default": true },
+        { "name": "contentWidth", "ty": "Int", "default": 480 },
+        { "name": "contentHeight", "ty": "Int", "default": 360 },
+        { "name": "followsContentSize", "ty": "Bool", "default": false },
+        { "name": "presentationMode", "ty": "String", "default": "auto" }
+      ],
+      "events": [
+        { "name": "close", "params": [] },
+        { "name": "closeAttempt", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "BottomSheet",
+      "doc": "Libadwaita slide-up bottom sheet container with drag handle and optional bottom bar (AdwBottomSheet).",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "modal", "ty": "Bool", "default": true },
+        { "name": "canOpen", "ty": "Bool", "default": true },
+        { "name": "canClose", "ty": "Bool", "default": true },
+        { "name": "showDragHandle", "ty": "Bool", "default": true },
+        { "name": "fullWidth", "ty": "Bool", "default": true },
+        { "name": "align", "ty": "Float", "default": 0.5 }
+      ],
+      "events": [
+        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] },
+        { "name": "closeAttempt", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["sheet", "bottomBar"] }
+    },
+    {
+      "name": "AboutDialog",
+      "doc": "Libadwaita standardized application About dialog with credits, version, and license details (AdwAboutDialog).",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "applicationName", "ty": "String", "required": true },
+        { "name": "version", "ty": "String", "default": "" },
+        { "name": "developerName", "ty": "String", "default": "" },
+        { "name": "applicationIcon", "ty": "String", "default": "" },
+        { "name": "comments", "ty": "String", "default": "" },
+        { "name": "website", "ty": "String", "default": "" },
+        { "name": "issueUrl", "ty": "String", "default": "" },
+        { "name": "copyright", "ty": "String", "default": "" },
+        { "name": "licenseType", "ty": "String", "default": "unknown" }
+      ],
+      "events": [
+        { "name": "close", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Popover",
+      "doc": "Floating GTK4 contextual popover anchored to its parent widget (GtkPopover).",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "position", "ty": "String", "default": "bottom" },
+        { "name": "autohide", "ty": "Bool", "default": true },
+        { "name": "hasArrow", "ty": "Bool", "default": true },
+        { "name": "cascadePopdown", "ty": "Bool", "default": true }
       ],
       "events": [
         { "name": "close", "params": [] }
       ],
       "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "PopoverMenu",
+      "doc": "GTK4 popover menu rendering structured menu items, sections, and submenus (GtkPopoverMenu).",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "position", "ty": "String", "default": "bottom" },
+        { "name": "items", "ty": "List(Any)", "default": [] },
+        { "name": "hasArrow", "ty": "Bool", "default": true },
+        { "name": "autohide", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "activate", "params": [{ "name": "action", "ty": "String" }] },
+        { "name": "close", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "MenuButton",
+      "doc": "GTK4 button that toggles an attached Popover or PopoverMenu (GtkMenuButton).",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "iconName", "ty": "String", "default": "" },
+        { "name": "direction", "ty": "String", "default": "down" },
+        { "name": "primary", "ty": "Bool", "default": false },
+        { "name": "alwaysShowArrow", "ty": "Bool", "default": false },
+        { "name": "hasFrame", "ty": "Bool", "default": true },
+        { "name": "active", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "activate", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["popover", "child"] }
+    },
+    {
+      "name": "SplitButton",
+      "doc": "Libadwaita combined primary action button and dropdown menu button (AdwSplitButton).",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "iconName", "ty": "String", "default": "" },
+        { "name": "dropdownTooltip", "ty": "String", "default": "" },
+        { "name": "useUnderline", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["popover", "child"] }
+    },
+    {
+      "name": "SearchBar",
+      "doc": "GTK4 slide-down search bar that reveals a search entry on toggle or key capture (GtkSearchBar).",
+      "properties": [
+        { "name": "searchModeEnabled", "ty": "Bool", "default": false },
+        { "name": "showCloseButton", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "searchModeChange", "params": [{ "name": "enabled", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "SearchEntry",
+      "doc": "GTK4 debounced search input entry with leading search icon and clear button (GtkSearchEntry).",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "Search..." },
+        { "name": "searchDelay", "ty": "Int", "default": 150 }
+      ],
+      "events": [
+        { "name": "searchChange", "params": [{ "name": "query", "ty": "String" }] },
+        { "name": "activate", "params": [{ "name": "query", "ty": "String" }] },
+        { "name": "stopSearch", "params": [] },
+        { "name": "nextMatch", "params": [] },
+        { "name": "previousMatch", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ActionBar",
+      "doc": "GTK4 bottom contextual action bar with start, center, and end slots (GtkActionBar).",
+      "properties": [
+        { "name": "revealed", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["start", "center", "end"] }
+    },
+    {
+      "name": "SpinButton",
+      "doc": "GTK4 numeric entry with increment and decrement buttons (GtkSpinButton).",
+      "properties": [
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 100.0 },
+        { "name": "step", "ty": "Float", "default": 1.0 },
+        { "name": "pageStep", "ty": "Float", "default": 10.0 },
+        { "name": "digits", "ty": "Int", "default": 0 },
+        { "name": "numeric", "ty": "Bool", "default": true },
+        { "name": "wrap", "ty": "Bool", "default": false },
+        { "name": "orientation", "ty": "String", "default": "horizontal" }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Scale",
+      "doc": "GTK4 slider control for selecting a numeric value within a bounded range (GtkScale).",
+      "properties": [
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 100.0 },
+        { "name": "step", "ty": "Float", "default": 1.0 },
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "drawValue", "ty": "Bool", "default": false },
+        { "name": "digits", "ty": "Int", "default": 0 },
+        { "name": "hasOrigin", "ty": "Bool", "default": true },
+        { "name": "inverted", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "DropDown",
+      "doc": "GTK4 searchable dropdown selector backed by a list model (GtkDropDown).",
+      "properties": [
+        { "name": "items", "ty": "List(String)", "default": [] },
+        { "name": "selected", "ty": "Int", "default": 0 },
+        { "name": "enableSearch", "ty": "Bool", "default": false },
+        { "name": "showArrow", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }, { "name": "item", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "PasswordEntry",
+      "doc": "GTK4 masked password input entry with optional visibility peek icon (GtkPasswordEntry).",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "showPeekIcon", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "activate", "params": [{ "name": "text", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "TextView",
+      "doc": "GTK4 multi-line text editor and rich text display surface (GtkTextView).",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "editable", "ty": "Bool", "default": true },
+        { "name": "cursorVisible", "ty": "Bool", "default": true },
+        { "name": "wrapMode", "ty": "String", "default": "word-char" },
+        { "name": "monospace", "ty": "Bool", "default": false },
+        { "name": "acceptsTab", "ty": "Bool", "default": true },
+        { "name": "justification", "ty": "String", "default": "left" }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "text", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "EditableLabel",
+      "doc": "GTK4 label that transitions into an inline text entry when clicked (GtkEditableLabel).",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "editing", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "editingChange", "params": [{ "name": "editing", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Calendar",
+      "doc": "GTK4 monthly calendar date picker widget (GtkCalendar).",
+      "properties": [
+        { "name": "year", "ty": "Int", "default": 2026 },
+        { "name": "month", "ty": "Int", "default": 1 },
+        { "name": "day", "ty": "Int", "default": 1 },
+        { "name": "showHeading", "ty": "Bool", "default": true },
+        { "name": "showDayNames", "ty": "Bool", "default": true },
+        { "name": "showWeekNumbers", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "daySelected", "params": [{ "name": "year", "ty": "Int" }, { "name": "month", "ty": "Int" }, { "name": "day", "ty": "Int" }] },
+        { "name": "monthChange", "params": [{ "name": "year", "ty": "Int" }, { "name": "month", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ColorDialogButton",
+      "doc": "GTK4 swatch button that opens the native GtkColorDialog picker (GtkColorDialogButton).",
+      "properties": [
+        { "name": "rgba", "ty": "String", "default": "#3584e4" },
+        { "name": "title", "ty": "String", "default": "Pick a Color" },
+        { "name": "withAlpha", "ty": "Bool", "default": true },
+        { "name": "modal", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "rgba", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "FontDialogButton",
+      "doc": "GTK4 button displaying the chosen font that opens GtkFontDialog (GtkFontDialogButton).",
+      "properties": [
+        { "name": "fontDesc", "ty": "String", "default": "Cantarell 11" },
+        { "name": "title", "ty": "String", "default": "Pick a Font" },
+        { "name": "level", "ty": "String", "default": "font" },
+        { "name": "useFont", "ty": "Bool", "default": false },
+        { "name": "useSize", "ty": "Bool", "default": false },
+        { "name": "modal", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "fontDesc", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "FileDialog",
+      "doc": "GTK4 native file and folder chooser dialog via XDG Desktop Portal (GtkFileDialog).",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "mode", "ty": "String", "default": "open" },
+        { "name": "title", "ty": "String", "default": "Select File" },
+        { "name": "acceptLabel", "ty": "String", "default": "" },
+        { "name": "initialName", "ty": "String", "default": "" },
+        { "name": "initialFolder", "ty": "String", "default": "" },
+        { "name": "filters", "ty": "List(String)", "default": [] },
+        { "name": "modal", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "paths", "ty": "List(String)" }] },
+        { "name": "cancel", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ToggleButton",
+      "doc": "GTK4 push button maintaining an active/inactive toggle state (GtkToggleButton).",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "iconName", "ty": "String", "default": "" },
+        { "name": "active", "ty": "Bool", "default": false },
+        { "name": "group", "ty": "String", "default": "" },
+        { "name": "hasFrame", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "toggle", "params": [{ "name": "active", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "LinkButton",
+      "doc": "GTK4 button styled as a hyperlink with visited-state tracking (GtkLinkButton).",
+      "properties": [
+        { "name": "uri", "ty": "String", "required": true },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "visited", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "activateLink", "params": [{ "name": "uri", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ColumnView",
+      "doc": "GTK4 virtualized multi-column data table with sortable and reorderable columns (GtkColumnView).",
+      "properties": [
+        { "name": "columns", "ty": "List(Any)", "default": [] },
+        { "name": "rows", "ty": "List(Any)", "default": [] },
+        { "name": "selectionMode", "ty": "String", "default": "single" },
+        { "name": "showRowSeparators", "ty": "Bool", "default": false },
+        { "name": "showColumnSeparators", "ty": "Bool", "default": false },
+        { "name": "reorderable", "ty": "Bool", "default": true },
+        { "name": "singleClickActivate", "ty": "Bool", "default": false },
+        { "name": "sortColumn", "ty": "String", "default": "" },
+        { "name": "sortOrder", "ty": "String", "default": "ascending" }
+      ],
+      "events": [
+        { "name": "activate", "params": [{ "name": "rowIndex", "ty": "Int" }] },
+        { "name": "selectionChange", "params": [{ "name": "indices", "ty": "List(Int)" }] },
+        { "name": "sortChange", "params": [{ "name": "column", "ty": "String" }, { "name": "order", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["header"] }
+    },
+    {
+      "name": "ListView",
+      "doc": "GTK4 virtualized scrollable list view with recycled row widgets (GtkListView).",
+      "properties": [
+        { "name": "items", "ty": "List(Any)", "default": [] },
+        { "name": "orientation", "ty": "String", "default": "vertical" },
+        { "name": "selectionMode", "ty": "String", "default": "single" },
+        { "name": "showSeparators", "ty": "Bool", "default": false },
+        { "name": "singleClickActivate", "ty": "Bool", "default": false },
+        { "name": "enableRubberband", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "activate", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectionChange", "params": [{ "name": "indices", "ty": "List(Int)" }] }
+      ],
+      "slots": { "default": true, "named": ["header"] }
+    },
+    {
+      "name": "GridView",
+      "doc": "GTK4 virtualized scrollable grid view for large collections of tiles or thumbnails (GtkGridView).",
+      "properties": [
+        { "name": "items", "ty": "List(Any)", "default": [] },
+        { "name": "minColumns", "ty": "Int", "default": 1 },
+        { "name": "maxColumns", "ty": "Int", "default": 7 },
+        { "name": "orientation", "ty": "String", "default": "vertical" },
+        { "name": "selectionMode", "ty": "String", "default": "single" },
+        { "name": "singleClickActivate", "ty": "Bool", "default": false },
+        { "name": "enableRubberband", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "activate", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectionChange", "params": [{ "name": "indices", "ty": "List(Int)" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "FlowBox",
+      "doc": "GTK4 reflowing container that wraps children across lines based on available space (GtkFlowBox).",
+      "properties": [
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "homogeneous", "ty": "Bool", "default": false },
+        { "name": "minChildrenPerLine", "ty": "Int", "default": 0 },
+        { "name": "maxChildrenPerLine", "ty": "Int", "default": 7 },
+        { "name": "columnSpacing", "ty": "Int", "default": 0 },
+        { "name": "rowSpacing", "ty": "Int", "default": 0 },
+        { "name": "selectionMode", "ty": "String", "default": "single" },
+        { "name": "activateOnSingleClick", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "childActivate", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectionChange", "params": [{ "name": "indices", "ty": "List(Int)" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ProgressBar",
+      "doc": "GTK4 determinate or pulsing indeterminate progress indicator bar (GtkProgressBar).",
+      "properties": [
+        { "name": "fraction", "ty": "Float", "default": 0.0 },
+        { "name": "pulse", "ty": "Bool", "default": false },
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "showText", "ty": "Bool", "default": false },
+        { "name": "inverted", "ty": "Bool", "default": false },
+        { "name": "ellipsize", "ty": "String", "default": "none" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "LevelBar",
+      "doc": "GTK4 continuous or discrete level meter for strength, battery, or quota indicators (GtkLevelBar).",
+      "properties": [
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "minValue", "ty": "Float", "default": 0.0 },
+        { "name": "maxValue", "ty": "Float", "default": 1.0 },
+        { "name": "mode", "ty": "String", "default": "continuous" },
+        { "name": "inverted", "ty": "Bool", "default": false },
+        { "name": "orientation", "ty": "String", "default": "horizontal" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Spinner",
+      "doc": "GTK4 / Libadwaita animated loading spinner indicator (AdwSpinner / GtkSpinner).",
+      "properties": [
+        { "name": "spinning", "ty": "Bool", "default": true },
+        { "name": "size", "ty": "Int", "default": 32 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Separator",
+      "doc": "GTK4 horizontal or vertical visual divider line (GtkSeparator).",
+      "properties": [
+        { "name": "orientation", "ty": "String", "default": "horizontal" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Image",
+      "doc": "GTK4 themed icon or fixed-size image display widget (GtkImage).",
+      "properties": [
+        { "name": "iconName", "ty": "String", "default": "" },
+        { "name": "src", "ty": "String", "default": "" },
+        { "name": "pixelSize", "ty": "Int", "default": -1 },
+        { "name": "iconSize", "ty": "String", "default": "inherit" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Picture",
+      "doc": "GTK4 scalable image display widget with aspect-ratio fitting modes (GtkPicture).",
+      "properties": [
+        { "name": "src", "ty": "String", "required": true },
+        { "name": "alternativeText", "ty": "String", "default": "" },
+        { "name": "contentFit", "ty": "String", "default": "contain" },
+        { "name": "canShrink", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Avatar",
+      "doc": "Libadwaita circular user or entity avatar with image or auto-colored initials fallback (AdwAvatar).",
+      "properties": [
+        { "name": "size", "ty": "Int", "default": 48 },
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "showInitials", "ty": "Bool", "default": true },
+        { "name": "iconName", "ty": "String", "default": "" },
+        { "name": "customImage", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "DrawingArea",
+      "doc": "GTK4 custom 2D Cairo drawing canvas surface backed by a host Handle (GtkDrawingArea).",
+      "properties": [
+        { "name": "surface", "ty": "Handle", "required": true },
+        { "name": "contentWidth", "ty": "Int", "default": 0 },
+        { "name": "contentHeight", "ty": "Int", "default": 0 }
+      ],
+      "events": [
+        { "name": "resize", "params": [{ "name": "width", "ty": "Int" }, { "name": "height", "ty": "Int" }] },
+        { "name": "pointerMove", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }] },
+        { "name": "press", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }, { "name": "button", "ty": "Int" }] },
+        { "name": "release", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }, { "name": "button", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "GLArea",
+      "doc": "GTK4 hardware-accelerated OpenGL / OpenGL ES rendering surface backed by a host Handle (GtkGLArea).",
+      "properties": [
+        { "name": "surface", "ty": "Handle", "required": true },
+        { "name": "autoRender", "ty": "Bool", "default": true },
+        { "name": "hasDepthBuffer", "ty": "Bool", "default": false },
+        { "name": "hasStencilBuffer", "ty": "Bool", "default": false },
+        { "name": "useEs", "ty": "Bool", "default": false },
+        { "name": "allowedApis", "ty": "String", "default": "gl" }
+      ],
+      "events": [
+        { "name": "resize", "params": [{ "name": "width", "ty": "Int" }, { "name": "height", "ty": "Int" }] },
+        { "name": "render", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Video",
+      "doc": "GTK4 media playback widget with built-in transport controls (GtkVideo).",
+      "properties": [
+        { "name": "src", "ty": "String", "required": true },
+        { "name": "autoplay", "ty": "Bool", "default": false },
+        { "name": "loop", "ty": "Bool", "default": false },
+        { "name": "graphicsOffload", "ty": "Bool", "default": true },
+        { "name": "muted", "ty": "Bool", "default": false },
+        { "name": "volume", "ty": "Float", "default": 1.0 }
+      ],
+      "events": [
+        { "name": "playStateChange", "params": [{ "name": "playing", "ty": "Bool" }] },
+        { "name": "ended", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "InfoBar",
+      "doc": "GTK4 inline contextual message bar with severity styling and close/response actions (GtkInfoBar).",
+      "properties": [
+        { "name": "messageType", "ty": "String", "default": "info" },
+        { "name": "revealed", "ty": "Bool", "default": true },
+        { "name": "showCloseButton", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "response", "params": [{ "name": "responseId", "ty": "Int" }] },
+        { "name": "close", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["action"] }
+    },
+    {
+      "name": "Carousel",
+      "doc": "Libadwaita swipeable paginated carousel container with spring physics (AdwCarousel).",
+      "properties": [
+        { "name": "position", "ty": "Float", "default": 0.0 },
+        { "name": "interactive", "ty": "Bool", "default": true },
+        { "name": "allowMouseDrag", "ty": "Bool", "default": true },
+        { "name": "allowLongSwipes", "ty": "Bool", "default": false },
+        { "name": "allowScrollWheel", "ty": "Bool", "default": true },
+        { "name": "spacing", "ty": "Int", "default": 0 },
+        { "name": "revealDuration", "ty": "Int", "default": 250 }
+      ],
+      "events": [
+        { "name": "pageChange", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "CarouselIndicatorDots",
+      "doc": "Libadwaita dot indicator strip synchronized with a Carousel (AdwCarouselIndicatorDots).",
+      "properties": [
+        { "name": "pageCount", "ty": "Int", "default": 0 },
+        { "name": "position", "ty": "Float", "default": 0.0 },
+        { "name": "orientation", "ty": "String", "default": "horizontal" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "CarouselIndicatorLines",
+      "doc": "Libadwaita line indicator strip synchronized with a Carousel (AdwCarouselIndicatorLines).",
+      "properties": [
+        { "name": "pageCount", "ty": "Int", "default": 0 },
+        { "name": "position", "ty": "Float", "default": 0.0 },
+        { "name": "orientation", "ty": "String", "default": "horizontal" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
     }
   ],
   "styles": [
