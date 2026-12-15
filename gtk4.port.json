@@ -17,6 +17,80 @@
     "DrawingArea",
     "ColumnView"
   ],
+  "components": [
+    {
+      "name": "HeaderBar",
+      "doc": "GTK4 / Libadwaita client-side decorated title bar.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "showWindowControls", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["start", "title", "end"] }
+    },
+    {
+      "name": "NavigationSplitView",
+      "doc": "Adaptive two-pane sidebar and content navigation layout.",
+      "properties": [
+        { "name": "collapsed", "ty": "Bool", "default": false },
+        { "name": "showContent", "ty": "Bool", "default": true },
+        { "name": "minSidebarWidth", "ty": "Int", "default": 240 },
+        { "name": "maxSidebarWidth", "ty": "Int", "default": 360 }
+      ],
+      "events": [
+        { "name": "collapseChange", "params": [{ "name": "collapsed", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": ["sidebar", "content"] }
+    },
+    {
+      "name": "ActionRow",
+      "doc": "Libadwaita list row with title, subtitle, prefix, and suffix slots.",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "activatable", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "activate", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["prefix", "suffix"] }
+    },
+    {
+      "name": "PreferencesGroup",
+      "doc": "Grouped settings section with optional header title and description.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "description", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["headerSuffix"] }
+    },
+    {
+      "name": "ToastOverlay",
+      "doc": "Container supporting transient Libadwaita toast notifications.",
+      "properties": [
+        { "name": "message", "ty": "String", "default": "" },
+        { "name": "timeout", "ty": "Int", "default": 5 }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Popover",
+      "doc": "Floating contextual popover anchored to its parent widget.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "position", "ty": "String", "default": "bottom" }
+      ],
+      "events": [
+        { "name": "close", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    }
+  ],
   "styles": [
     "padding", "padding-top", "padding-right", "padding-bottom", "padding-left",
     "margin", "margin-top", "margin-right", "margin-bottom", "margin-left",
