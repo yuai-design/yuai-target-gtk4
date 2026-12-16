@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout yuai-target-gtk4
+        uses: actions/checkout@v4
+        with:
+          path: yuai-target-gtk4
+
+      - name: Checkout yuai
+        uses: actions/checkout@v4
+        with:
+          repository: yuai-design/yuai
+          path: yuai
+
+      - name: Checkout yuai-bridge
+        uses: actions/checkout@v4
+        with:
+          repository: yuai-design/yuai-bridge
+          path: yuai-bridge
+
+      - name: Checkout yuai-source-rust
+        uses: actions/checkout@v4
+        with:
+          repository: yuai-design/yuai-source-rust
+          path: yuai-source-rust
+
+      - name: Install GTK4 development headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev pkg-config
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run tests
+        run: cargo test --manifest-path yuai-target-gtk4/Cargo.toml
+
+      - name: Check native GTK4 feature
+        run: cargo check --manifest-path yuai-target-gtk4/Cargo.toml --all-features
