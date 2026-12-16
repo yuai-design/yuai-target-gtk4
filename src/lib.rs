@@ -8,6 +8,8 @@ pub use yuai_source_rust::{
 #[cfg(feature = "gtk4")]
 pub mod gtk4_render;
 
+pub mod bridge;
+
 pub const PORT_MANIFEST_JSON: &str = include_str!("../gtk4.port.json");
 pub const ADWAITA_PACK_MANIFEST_JSON: &str = include_str!("../adwaita.pack.json");
 
