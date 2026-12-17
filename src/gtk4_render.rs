@@ -26,7 +26,7 @@ impl YuaiGtkMount {
             );
         }
 
-        let container = gtk4::Box::new(gtk4::Orientation::Vertical, 8);
+        let container = gtk4::Box::new(gtk4::Orientation::Vertical, 0);
         let mount = Self {
             driver: Rc::new(RefCell::new(driver)),
             container,
@@ -69,16 +69,10 @@ fn build_widget(
             let node_id = *id;
             let widget: gtk4::Widget = match tag.as_str() {
                 "Heading" | "h1" | "h2" | "h3" => {
-                    let lbl = gtk4::Label::new(Some(&inline_text(children)));
-                    lbl.add_css_class("title-2");
-                    lbl.set_xalign(0.0);
-                    lbl.upcast()
+                    gtk4::Label::new(Some(&inline_text(children))).upcast()
                 }
                 "Text" | "p" | "Span" | "span" | "Code" | "code" => {
-                    let lbl = gtk4::Label::new(Some(&inline_text(children)));
-                    lbl.set_xalign(0.0);
-                    lbl.set_wrap(true);
-                    lbl.upcast()
+                    gtk4::Label::new(Some(&inline_text(children))).upcast()
                 }
                 "Button" | "button" => {
                     let btn = gtk4::Button::with_label(&inline_text(children));
@@ -140,14 +134,14 @@ fn build_widget(
                     sp.upcast()
                 }
                 "Row" => {
-                    let row = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
+                    let row = gtk4::Box::new(gtk4::Orientation::Horizontal, 0);
                     for c in children {
                         row.append(&build_widget(c, driver.clone(), root.clone(), provider.clone()));
                     }
                     row.upcast()
                 }
                 _ => {
-                    let col = gtk4::Box::new(gtk4::Orientation::Vertical, 8);
+                    let col = gtk4::Box::new(gtk4::Orientation::Vertical, 0);
                     for c in children {
                         col.append(&build_widget(c, driver.clone(), root.clone(), provider.clone()));
                     }
