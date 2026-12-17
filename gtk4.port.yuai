@@ -19,13 +19,7 @@ port gtk4 {
   global property valign: String = "fill";
   global property widthRequest: Int = -1;
   global property heightRequest: Int = -1;
-  global property marginTop: Int = 0;
-  global property marginBottom: Int = 0;
-  global property marginStart: Int = 0;
-  global property marginEnd: Int = 0;
   global property tooltipText: String = "";
-  global property opacity: Float = 1.0;
-  global property cursor: String = "default";
 
   // GtkWidget event-controller universal events
   global event click();
@@ -122,6 +116,7 @@ port gtk4 {
     background-clip: BgBox;
     background-origin: BgBox;
     opacity: number(0..1);
+    cursor: string;
     box-shadow: any;
     filter: any;
     transform: any;

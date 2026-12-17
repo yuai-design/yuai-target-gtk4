@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 13,
   "entry": "std::Box",
   "targets": [],
   "requires": {
@@ -249,58 +249,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -308,32 +256,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -483,6 +405,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -764,58 +687,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -823,32 +694,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -1002,6 +847,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -1309,58 +1155,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -1368,32 +1162,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -1543,6 +1311,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -1876,58 +1645,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -1935,32 +1652,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -2123,6 +1814,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -2469,58 +2161,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -2528,32 +2168,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -2723,6 +2337,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -2965,58 +2580,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -3024,32 +2587,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -3194,6 +2731,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -3397,58 +2935,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -3456,32 +2942,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -3631,6 +3091,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -4028,58 +3489,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -4087,32 +3496,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -4277,6 +3660,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -4480,58 +3864,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -4539,32 +3871,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -4709,6 +4015,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -4925,58 +4232,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -4984,32 +4239,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -5159,6 +4388,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -5452,58 +4682,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -5511,32 +4689,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -5681,6 +4833,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -5936,58 +5089,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -5995,32 +5096,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -6180,6 +5255,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -6499,58 +5575,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -6558,32 +5582,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -6761,6 +5759,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -7081,58 +6080,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -7140,32 +6087,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -7323,6 +6244,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -7590,58 +6512,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -7649,32 +6519,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -7834,6 +6678,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -8102,58 +6947,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -8161,32 +6954,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -8344,6 +7111,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -8624,58 +7392,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -8683,32 +7399,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -8863,6 +7553,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -9235,58 +7926,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -9294,32 +7933,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -9477,6 +8090,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -9744,58 +8358,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -9803,32 +8365,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -9996,6 +8532,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -10367,58 +8904,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -10426,32 +8911,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -10599,6 +9058,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -10905,58 +9365,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -10964,32 +9372,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -11135,6 +9517,7 @@
         "box-shadow": "any",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -11369,58 +9752,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -11428,32 +9759,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -11598,6 +9903,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -11858,58 +10164,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -11917,32 +10171,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -12101,6 +10329,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -12304,58 +10533,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -12363,32 +10540,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -12534,6 +10685,7 @@
         "box-shadow": "any",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -12815,58 +10967,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -12874,32 +10974,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -13047,6 +11121,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -13366,58 +11441,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -13425,32 +11448,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -13605,6 +11602,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -13808,58 +11806,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -13867,32 +11813,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -14037,6 +11957,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -14305,58 +12226,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -14364,32 +12233,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -14541,6 +12384,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -14860,58 +12704,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -14919,32 +12711,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -15102,6 +12868,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -15374,58 +13141,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -15433,32 +13148,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -15616,6 +13305,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -15961,58 +13651,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -16020,32 +13658,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -16200,6 +13812,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -16467,58 +14080,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -16526,32 +14087,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -16716,6 +14251,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -16971,58 +14507,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -17030,32 +14514,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -17223,6 +14681,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -17594,58 +15053,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -17653,32 +15060,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -17836,6 +15217,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -18220,58 +15602,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -18279,32 +15609,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -18472,6 +15776,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -18869,58 +16174,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -18928,32 +16181,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -19141,6 +16368,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -19434,58 +16662,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -19493,32 +16669,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -19696,6 +16846,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -19976,58 +17127,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -20035,32 +17134,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -20240,6 +17313,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -20507,58 +17581,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -20566,32 +17588,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -20746,6 +17742,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -21118,58 +18115,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -21177,32 +18122,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -21360,6 +18279,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -21664,58 +18584,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -21723,32 +18591,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -21911,6 +18753,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -22230,58 +19073,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -22289,32 +19080,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -22497,6 +19262,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -22790,58 +19556,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -22849,32 +19563,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -23029,6 +19717,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -23297,58 +19986,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -23356,32 +19993,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -23539,6 +20150,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -23856,58 +20468,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -23915,32 +20475,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -24112,6 +20646,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -24480,58 +21015,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -24539,32 +21022,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -24751,6 +21208,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -25082,58 +21540,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -25141,32 +21547,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -25336,6 +21716,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -25617,58 +21998,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -25676,32 +22005,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -25883,6 +22186,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -26164,58 +22468,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -26223,32 +22475,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -26402,6 +22628,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -26657,58 +22884,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -26716,32 +22891,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -26895,6 +23044,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -27215,58 +23365,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -27274,32 +23372,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -27455,6 +23527,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -27759,58 +23832,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -27818,32 +23839,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -28009,6 +24004,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -28261,58 +24257,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -28320,32 +24264,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -28505,6 +24423,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -28786,58 +24705,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -28845,32 +24712,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -29036,6 +24877,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -29309,58 +25151,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -29368,32 +25158,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -29608,6 +25372,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -29855,58 +25620,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -29914,32 +25627,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -30103,6 +25790,7 @@
         "border-width": "Length",
         "box-shadow": "any",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "margin": "Length",
         "margin-bottom": "Length",
@@ -30436,58 +26124,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -30495,32 +26131,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -30678,6 +26288,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -31010,58 +26621,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -31069,32 +26628,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -31258,6 +26791,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -31580,58 +27114,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -31639,32 +27121,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -31826,6 +27282,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -32169,58 +27626,6 @@
           }
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Int": 0
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "default": {
@@ -32228,32 +27633,6 @@
               {
                 "PushConst": {
                   "String": ""
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Float": 1.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "default"
                 }
               }
             ]
@@ -32415,6 +27794,7 @@
         "caret-color": "color",
         "color": "color",
         "corner-radius": "Length",
+        "cursor": "string",
         "filter": "any",
         "font": "any",
         "font-family": "string",
@@ -32607,52 +27987,10 @@
           "doc": null
         },
         {
-          "name": "marginTop",
-          "ty": "Int",
-          "required": false,
-          "default": 0,
-          "doc": null
-        },
-        {
-          "name": "marginBottom",
-          "ty": "Int",
-          "required": false,
-          "default": 0,
-          "doc": null
-        },
-        {
-          "name": "marginStart",
-          "ty": "Int",
-          "required": false,
-          "default": 0,
-          "doc": null
-        },
-        {
-          "name": "marginEnd",
-          "ty": "Int",
-          "required": false,
-          "default": 0,
-          "doc": null
-        },
-        {
           "name": "tooltipText",
           "ty": "String",
           "required": false,
           "default": "",
-          "doc": null
-        },
-        {
-          "name": "opacity",
-          "ty": "Float",
-          "required": false,
-          "default": 1.0,
-          "doc": null
-        },
-        {
-          "name": "cursor",
-          "ty": "String",
-          "required": false,
-          "default": "default",
           "doc": null
         }
       ],
@@ -32931,6 +28269,7 @@
           "background-repeat": "BgRepeat",
           "background-size": "any",
           "box-shadow": "any",
+          "cursor": "string",
           "filter": "any",
           "opacity": {
             "kind": "number",
