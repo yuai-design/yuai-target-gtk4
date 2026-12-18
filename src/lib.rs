@@ -15,6 +15,15 @@ pub const ADWAITA_PACK_MANIFEST_JSON: &str = include_str!("../adwaita.pack.json"
 
 /// Build the default GTK4 Linux desktop Target descriptor.
 pub fn default_target(scheme: impl Into<String>, width: u32) -> Target {
+    #[cfg(feature = "gtk4")]
+    let detected_version = Some(format!(
+        "{}.{}.{}",
+        gtk4::major_version(),
+        gtk4::minor_version(),
+        gtk4::micro_version()
+    ));
+    #[cfg(not(feature = "gtk4"))]
+    let detected_version = Some("4.10".into());
     Target {
         port: "gtk4".into(),
         form: "desktop".into(),
@@ -30,6 +39,8 @@ pub fn default_target(scheme: impl Into<String>, width: u32) -> Target {
             "gtk_css".into(),
         ],
         packs: Vec::new(),
+        version: detected_version,
+        pack_versions: BTreeMap::new(),
     }
 }
 

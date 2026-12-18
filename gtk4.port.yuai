@@ -402,6 +402,7 @@ port gtk4 {
     slot none;
   }
 
+  @available(since: 4.10)
   provides component Inscription {
     doc: "GTK4 fixed-allocation text widget optimized for recycled list and grid cells (GtkInscription).";
     styles: [box_model, surface, typography, motion];
@@ -716,6 +717,7 @@ port gtk4 {
     slot none;
   }
 
+  @available(since: 4.10)
   provides component ColorDialogButton {
     doc: "GTK4 swatch button that opens the native GtkColorDialog picker (GtkColorDialogButton).";
     styles: [box_model, surface, motion];
@@ -727,6 +729,7 @@ port gtk4 {
     slot none;
   }
 
+  @available(since: 4.10)
   provides component FontDialogButton {
     doc: "GTK4 button displaying the chosen font that opens GtkFontDialog (GtkFontDialogButton).";
     styles: [box_model, surface, typography, motion];
