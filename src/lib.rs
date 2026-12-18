@@ -261,6 +261,8 @@ mod tests {
         assert!(port.widgets.contains("HeaderBar"));
 
         let src = r##"
+use generic.*
+
 theme {
   bg: "#fafafa"
   accent: "#3584e4"
@@ -319,20 +321,20 @@ component Main {
         assert!(!gtk4.widgets.contains("ToolbarView"));
         assert!(!gtk4.widgets.contains("NavigationSplitView"));
 
-        let std_bundle = gtk4_loaded.bundle.expect("gtk4.port.json embeds module std bundle");
-        let std_names: Vec<&str> = std_bundle.components.iter().map(|c| c.name.as_str()).collect();
+        let generic_bundle = gtk4_loaded.bundle.expect("gtk4.port.json embeds module generic bundle");
+        let generic_names: Vec<&str> = generic_bundle.components.iter().map(|c| c.name.as_str()).collect();
         for expected in [
-            "std::Box",
-            "std::Column",
-            "std::Row",
-            "std::Text",
-            "std::Heading",
-            "std::Button",
-            "std::Image",
-            "std::ScrollView",
-            "std::Dialog",
+            "generic::Box",
+            "generic::Column",
+            "generic::Row",
+            "generic::Text",
+            "generic::Heading",
+            "generic::Button",
+            "generic::Image",
+            "generic::ScrollView",
+            "generic::Dialog",
         ] {
-            assert!(std_names.contains(&expected), "missing {}", expected);
+            assert!(generic_names.contains(&expected), "missing {}", expected);
         }
 
         let adw = yuai::ports::port_def_from_json(ADWAITA_PACK_MANIFEST_JSON)

@@ -1,4 +1,4 @@
-// Pure GTK4 target port manifest + `module std` portable adapters.
+// Pure GTK4 target port manifest + `module generic` portable adapters.
 // Contains ONLY native GTK4 (`Gtk.*`) widgets — Libadwaita (`Adw.*`) lives in `adwaita.pack.yuai`.
 
 port gtk4 {
@@ -984,10 +984,10 @@ port gtk4 {
 }
 
 // ===========================================================================
-// Standard Portable UI Library Adapters (`module std`) -> Pure GTK4 Widgets
+// Standard Portable UI Library Adapters (`module generic`) -> Pure GTK4 Widgets
 // ===========================================================================
 
-module std {
+module generic {
   component Box {
     property spacing: Int = 0;
 
